@@ -19,6 +19,7 @@ function Navbar({ sections, sectionPaths }) {
               {Object.keys(sections).map((section) => (
                 <NavLink
                   className={`navbar__section-link${activeSection === section ? ' is-active' : ''}`}
+                  end
                   key={section}
                   to={sectionPaths[section]}
                 >
@@ -28,6 +29,7 @@ function Navbar({ sections, sectionPaths }) {
             </div>
             <NavLink
               className={`navbar__sign-in${pathname === '/sign-in' ? ' is-active' : ''}`}
+              end
               to="/sign-in"
             >
               Sign In
@@ -47,6 +49,7 @@ function Navbar({ sections, sectionPaths }) {
                 className={({ isActive }) =>
                   `navbar__link${isActive ? ' is-active' : ''}`
                 }
+                end
                 key={path}
                 to={path}
               >

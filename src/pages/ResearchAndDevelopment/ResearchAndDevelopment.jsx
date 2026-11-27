@@ -1,5 +1,37 @@
 import './ResearchAndDevelopment.css'
 
+// TODO: Replace these placeholder URLs and image paths with your actual assets
+const AIRSC_FORM_URL = 'https://forms.gle/your-airsc-registration-form'
+const STUDENT_WIKI_URL = 'https://wiki.techticsclub.com' // Student project upload & archive wiki
+const COORDINATOR_PHOTO_URL = '' // e.g., '/images/durraiyah-muneer.jpg'
+
+const galleryItems = [
+  {
+    id: '01',
+    title: 'Robotics & Hardware Prototyping',
+    caption: 'Students building and testing sensor-driven systems during lab sessions.',
+    imageUrl: '', // e.g., '/images/airsc-robotics.jpg'
+  },
+  {
+    id: '02',
+    title: 'AI & Machine Learning Workshops',
+    caption: 'Weekly live mentorship sessions guiding teams from dataset to model.',
+    imageUrl: '', // e.g., '/images/airsc-ai-workshop.jpg'
+  },
+  {
+    id: '03',
+    title: 'Peer Review & Research Writing',
+    caption: 'Documenting experimental results into structured student research papers.',
+    imageUrl: '', // e.g., '/images/airsc-research.jpg'
+  },
+  {
+    id: '04',
+    title: 'National Conference Showcase',
+    caption: 'Live demonstrations before industry judges, sponsors, and educators.',
+    imageUrl: '', // e.g., '/images/airsc-showcase.jpg'
+  },
+]
+
 const pillars = [
   {
     number: '01',
@@ -27,7 +59,7 @@ const pillars = [
     name: 'Show',
     title: 'Share it with the world',
     description:
-      'Present at a national student conference and preserve the finished work in a public, permanent digital library.',
+      'Present at a national student conference and preserve the finished work in the permanent AIRSC Student Wiki.',
   },
 ]
 
@@ -37,7 +69,7 @@ const roadmap = [
     period: 'Month 1',
     title: 'Register & approve',
     description:
-      'Schools confirm participation, submit team rosters, and scope project themes. TechTics Club provides onboarding and assigns mentors.',
+      'Schools confirm participation via the AIRSC registration form, submit team rosters, and scope project themes. TechTics Club assigns mentors.',
   },
   {
     number: '02',
@@ -49,9 +81,9 @@ const roadmap = [
   {
     number: '03',
     period: 'Month 5',
-    title: 'Submit the work',
+    title: 'Upload to Student Wiki',
     description:
-      'Teams submit their research paper, prototype documentation, source code, and supporting media for official review.',
+      'Teams upload their research paper, prototype documentation, source code, and supporting media to the AIRSC Student Wiki for review.',
   },
   {
     number: '04',
@@ -70,17 +102,17 @@ const roadmap = [
 ]
 
 const schoolBenefits = [
+  'Zero participation or registration fees for schools and students',
   'National conference access for all team members',
   'Expert technical review of papers and prototypes',
   'Official participation certificates for every student',
-  'A permanent AIRSC Library entry for the school',
-  'Eligibility for scholarships, internships, and apprenticeships',
+  'A permanent entry on the AIRSC Student Wiki for the school',
   'Five months of live mentoring from AI and robotics practitioners',
 ]
 
 const sponsorBenefits = [
   ['Brand visibility', '  Logo placement across physical and digital program materials.'],
-  ['Lasting recognition', 'Permanent sponsor credit in the AIRSC Digital Library.'],
+  ['Lasting recognition', 'Permanent sponsor credit in the AIRSC Student Wiki & Library.'],
   ['Named awards', 'Sponsor-named awards and recognition at the conference.'],
   ['Talent access', 'Early access to high-performing student innovators for internships and hiring.'],
   ['Media reach', 'Recognition in program press releases and social media campaigns.'],
@@ -101,9 +133,9 @@ const deliverables = [
   },
   {
     number: '03',
-    title: 'A lasting digital portfolio',
+    title: 'A Student Wiki publication',
     detail:
-      'A public library entry with code, diagrams, data, prototype photos, and a comprehensive README.',
+      'A permanent public wiki page with uploaded code, diagrams, data, prototype photos, and a comprehensive README.',
   },
   {
     number: '04',
@@ -120,28 +152,37 @@ function ResearchAndDevelopment() {
         <div className="airsc-hero__glow" aria-hidden="true" />
         <div className="airsc-container airsc-hero__content">
           <p className="airsc-eyebrow">
-            {/* <span className="airsc-eyebrow__mark" /> */}
             A TechTics Club initiative · 2026
           </p>
           <p className="airsc-hero__wordmark">AIRSC</p>
           <h1>Artificial Intelligence &amp; Robotics Student Conference</h1>
           <p className="airsc-hero__summary">
-            A five-month research-to-prototype journey helping students turn
-            bold questions into work that matters.
+            A five-month, zero-fee research-to-prototype journey helping
+            students turn bold questions into work that matters.
           </p>
           <div className="airsc-hero__actions">
-            <a className="airsc-button airsc-button--gold" href="#journey">
-              Explore the journey <span aria-hidden="true">↓</span>
+            <a
+              className="airsc-button airsc-button--gold"
+              href={AIRSC_FORM_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Register via AIRSC Form <span aria-hidden="true">↗</span>
             </a>
             <a
               className="airsc-button airsc-button--outline"
-              href="mailto:techticsclub@gmail.com?subject=AIRSC%202026%20partnership"
+              href={STUDENT_WIKI_URL}
+              target="_blank"
+              rel="noreferrer"
             >
-              Partner with us <span aria-hidden="true">↗</span>
+              Student Wiki <span aria-hidden="true">↗</span>
+            </a>
+            <a className="airsc-button airsc-button--ghost" href="#journey">
+              Explore the journey <span aria-hidden="true">↓</span>
             </a>
           </div>
           <p className="airsc-hero__note">
-            For schools, collaborators, and sponsors
+            100% free for schools &amp; students · Open to collaborators and sponsors
           </p>
         </div>
         <div className="airsc-hero__orb airsc-hero__orb--one" aria-hidden="true" />
@@ -159,8 +200,8 @@ function ResearchAndDevelopment() {
             <span className="airsc-fact__label">teams per school</span>
           </div>
           <div className="airsc-fact">
-            <span className="airsc-fact__value">Rs 1,500</span>
-            <span className="airsc-fact__label">one-time fee per team</span>
+            <span className="airsc-fact__value">Free (Rs 0)</span>
+            <span className="airsc-fact__label">no participation fee</span>
           </div>
           <div className="airsc-fact">
             <span className="airsc-fact__value">100%</span>
@@ -175,9 +216,13 @@ function ResearchAndDevelopment() {
           <a href="#mission">Mission</a>
           <a href="#ecosystem">Partners</a>
           <a href="#outcomes">Student outcomes</a>
+          <a href="#gallery">Gallery</a>
           <a href="#journey">The journey</a>
-          <a href="#investment">Investment</a>
+          <a href="#investment">Participation</a>
           <a href="#ownership">Student ownership</a>
+          <a href={STUDENT_WIKI_URL} target="_blank" rel="noreferrer">
+            Student Wiki ↗
+          </a>
         </nav>
 
         <section
@@ -193,7 +238,7 @@ function ResearchAndDevelopment() {
             <p>
               AIRSC develops a supervised research culture among young
               students, encourages responsible innovation in AI and robotics,
-              and preserves completed work as a resource for the next
+              and preserves completed work on the Student Wiki for the next
               generation.
             </p>
           </div>
@@ -249,7 +294,7 @@ function ResearchAndDevelopment() {
               <h3>TechTics Club</h3>
               <p>
                 Program design and lifecycle, real-time evaluation, research
-                paper reviews, and long-term hosting of the AIRSC Library.
+                paper reviews, and long-term hosting of the AIRSC Student Wiki.
               </p>
               <span className="airsc-ecosystem-card__index">01</span>
             </article>
@@ -257,8 +302,8 @@ function ResearchAndDevelopment() {
               <span className="airsc-ecosystem-card__role">The talent</span>
               <h3>Schools</h3>
               <p>
-                Enroll up to two student teams, provide lab space, coordinate
-                schedules, and help fund student projects.
+                Enroll up to two student teams at zero cost, provide lab space,
+                and coordinate student schedules.
               </p>
               <span className="airsc-ecosystem-card__index">02</span>
             </article>
@@ -279,9 +324,18 @@ function ResearchAndDevelopment() {
               <h3>Visible support. Lasting value.</h3>
             </div>
             <div className="airsc-recognition__items">
-              <p><strong>Brand presence</strong> on event materials and student library entries</p>
-              <p><strong>Named recognition</strong> in awards and conference communications</p>
-              <p><strong>Talent pipeline</strong> to emerging innovators across Pakistan</p>
+              <p>
+                <strong>Brand presence</strong> on event materials and student
+                wiki entries
+              </p>
+              <p>
+                <strong>Named recognition</strong> in awards and conference
+                communications
+              </p>
+              <p>
+                <strong>Talent pipeline</strong> to emerging innovators across
+                Pakistan
+              </p>
             </div>
           </div>
         </section>
@@ -291,16 +345,26 @@ function ResearchAndDevelopment() {
           id="outcomes"
           aria-labelledby="airsc-outcomes-title"
         >
-          <div className="airsc-section-heading">
-            <p className="airsc-kicker">03 / Student deliverables</p>
-            <h2 id="airsc-outcomes-title">
-              Leave with more than <span>a certificate.</span>
-            </h2>
-            <p>
-              Every selected project earns a permanent place in a public
-              student portfolio, created and credited by the students behind
-              it.
-            </p>
+          <div className="airsc-section-heading airsc-section-heading--split">
+            <div>
+              <p className="airsc-kicker">03 / Student deliverables &amp; Wiki</p>
+              <h2 id="airsc-outcomes-title">
+                Leave with more than <span>a certificate.</span>
+              </h2>
+              <p>
+                Every selected project is uploaded to the public AIRSC Student
+                Wiki, creating a permanent digital portfolio credited to the
+                students behind it.
+              </p>
+            </div>
+            <a
+              className="airsc-button airsc-button--navy"
+              href={STUDENT_WIKI_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit Student Wiki <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <div className="airsc-deliverables">
             {deliverables.map((item) => (
@@ -317,10 +381,64 @@ function ResearchAndDevelopment() {
             ))}
           </div>
           <p className="airsc-outcomes__note">
-            The conference culminates in student presentations, Best Paper
-            Awards, and monetary rewards or scholarships for top-performing
-            teams.
+            All student teams upload their source code, documentation, and
+            research papers to the{' '}
+            <a
+              className="airsc-inline-link"
+              href={STUDENT_WIKI_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              AIRSC Student Wiki
+            </a>
+            . The conference culminates in live presentations, Best Paper
+            Awards, and scholarships for top-performing teams.
           </p>
+        </section>
+
+        {/* NEW: Photo Gallery Section */}
+        <section
+          className="airsc-section airsc-gallery"
+          id="gallery"
+          aria-labelledby="airsc-gallery-title"
+        >
+          <div className="airsc-section-heading airsc-section-heading--split">
+            <div>
+              <p className="airsc-kicker">04 / Program in action</p>
+              <h2 id="airsc-gallery-title">
+                Inside the labs &amp; <span>community.</span>
+              </h2>
+            </div>
+            <p>
+              Snapshots from student prototyping sessions, mentorship sprints,
+              and TechTics Club research initiatives.
+            </p>
+          </div>
+
+          <div className="airsc-gallery__grid">
+            {galleryItems.map((item) => (
+              <figure className="airsc-gallery__card" key={item.id}>
+                <div className="airsc-gallery__media">
+                  {item.imageUrl ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="airsc-gallery__placeholder">
+                      <span>PHOTO {item.id}</span>
+                      <small>Add image in galleryItems</small>
+                    </div>
+                  )}
+                </div>
+                <figcaption className="airsc-gallery__caption">
+                  <h3>{item.title}</h3>
+                  <p>{item.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section
@@ -330,14 +448,14 @@ function ResearchAndDevelopment() {
         >
           <div className="airsc-section-heading airsc-section-heading--split">
             <div>
-              <p className="airsc-kicker">04 / Operational roadmap</p>
+              <p className="airsc-kicker">05 / Operational roadmap</p>
               <h2 id="airsc-roadmap-title">
                 Five months from <span>idea to impact.</span>
               </h2>
             </div>
             <p>
-              A guided program with milestones, weekly mentoring, structured
-              review, and a national showcase.
+              A guided program with milestones, weekly mentoring, Student Wiki
+              uploads, and a national showcase.
             </p>
           </div>
           <ol className="airsc-timeline">
@@ -360,27 +478,27 @@ function ResearchAndDevelopment() {
           aria-labelledby="airsc-investment-title"
         >
           <div className="airsc-section-heading">
-            <p className="airsc-kicker">05 / Financial structure</p>
+            <p className="airsc-kicker">06 / Open access &amp; support</p>
             <h2 id="airsc-investment-title">
-              Built to be <span>accessible.</span>
+              100% free. Built to be <span>accessible.</span>
             </h2>
             <p>
-              The school participation fee covers conference access and
-              program benefits. Sponsors and collaborators help make the
-              national showcase possible.
+              There is no registration or participation fee for schools or
+              students. Sponsors and collaborators power the venue, equipment,
+              and national showcase.
             </p>
           </div>
           <div className="airsc-investment__grid">
             <article className="airsc-fee-card">
               <div className="airsc-fee-card__header">
-                <p className="airsc-kicker">For schools</p>
-                <span className="airsc-fee-card__tag">One-time fee · per team</span>
+                <p className="airsc-kicker">For schools &amp; students</p>
+                <span className="airsc-fee-card__tag">Zero fees · All teams</span>
               </div>
               <p className="airsc-fee-card__price">
-                <span>Rs</span> 1,500
+                <span>Rs</span> 0
               </p>
               <p className="airsc-fee-card__summary">
-                One-time participation fee for the AIRSC program.
+                Completely free participation for approved school teams.
               </p>
               <h3>What’s included</h3>
               <ul className="airsc-check-list">
@@ -391,15 +509,25 @@ function ResearchAndDevelopment() {
                   </li>
                 ))}
               </ul>
+              <div className="airsc-fee-card__actions">
+                <a
+                  className="airsc-button airsc-button--navy"
+                  href={AIRSC_FORM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open AIRSC Registration Form <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </article>
 
             <article className="airsc-sponsor-card">
               <p className="airsc-kicker">For sponsors &amp; collaborators</p>
               <h3>Back the people building what’s next.</h3>
               <p className="airsc-sponsor-card__intro">
-                TechTics Club handles the technical program. Sponsor support
-                helps provide venue, equipment, and prizes, with visibility
-                across the program.
+                TechTics Club handles the technical program and keeps AIRSC
+                free for students. Sponsor support helps provide venue,
+                equipment, and prizes, with visibility across the program.
               </p>
               <ul className="airsc-sponsor-list">
                 {sponsorBenefits.map(([title, detail]) => (
@@ -428,14 +556,14 @@ function ResearchAndDevelopment() {
           aria-labelledby="airsc-ownership-title"
         >
           <div className="airsc-ownership__copy">
-            <p className="airsc-kicker">06 / Governance · non-negotiable</p>
+            <p className="airsc-kicker">07 / Governance · non-negotiable</p>
             <h2 id="airsc-ownership-title">
               Student work. <span>Student-owned.</span>
             </h2>
             <p>
               Students retain 100% ownership of their intellectual property,
               code, research, prototypes, and creative work. TechTics Club is
-              the program facilitator and library host only; it does not
+              the program facilitator and Student Wiki host only; it does not
               claim, license, or commercialize student work.
             </p>
           </div>
@@ -446,7 +574,7 @@ function ResearchAndDevelopment() {
                 <h3>Full attribution</h3>
                 <p>
                   Students and assigned mentors are credited in publications,
-                  library entries, and exhibitions.
+                  Student Wiki entries, and exhibitions.
                 </p>
               </div>
             </article>
@@ -468,7 +596,7 @@ function ResearchAndDevelopment() {
           aria-labelledby="airsc-values-title"
         >
           <div className="airsc-section-heading">
-            <p className="airsc-kicker">07 / Why partner with AIRSC</p>
+            <p className="airsc-kicker">08 / Why partner with AIRSC</p>
             <h2 id="airsc-values-title">
               A legacy that <span>keeps moving.</span>
             </h2>
@@ -485,10 +613,10 @@ function ResearchAndDevelopment() {
             </article>
             <article>
               <span className="airsc-values__symbol" aria-hidden="true">∞</span>
-              <h3>Permanent impact</h3>
+              <h3>Permanent Student Wiki</h3>
               <p>
-                The AIRSC Library keeps student work publicly accessible and
-                citable beyond the program itself.
+                The AIRSC Student Wiki keeps uploaded projects publicly
+                accessible, searchable, and citable beyond the program itself.
               </p>
             </article>
             <article>
@@ -509,13 +637,46 @@ function ResearchAndDevelopment() {
               Take the next step <span>with AIRSC.</span>
             </h2>
             <p>
-              For school participation, sponsorship, or collaboration, get in
-              touch with the TechTics Club team.
+              Register your school team using the AIRSC Form, explore student
+              uploads on the Wiki, or reach out to our Program Coordinator.
             </p>
+            <div className="airsc-contact__links">
+              <a
+                className="airsc-button airsc-button--navy"
+                href={AIRSC_FORM_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                AIRSC Registration Form <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="airsc-button airsc-button--outline-dark"
+                href={STUDENT_WIKI_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Student Wiki <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
+
           <div className="airsc-contact__details">
-            <p className="airsc-contact__label">Program contact</p>
-            <p className="airsc-contact__name">Ms. Durraiyah Muneer</p>
+            <div className="airsc-coordinator">
+              <div className="airsc-coordinator__avatar">
+                {COORDINATOR_PHOTO_URL ? (
+                  <img
+                    src={COORDINATOR_PHOTO_URL}
+                    alt="Ms. Durraiyah Muneer, Program Coordinator"
+                  />
+                ) : (
+                  <span aria-hidden="true">DM</span>
+                )}
+              </div>
+              <div>
+                <p className="airsc-contact__label">Program Coordinator</p>
+                <p className="airsc-contact__name">Ms. Durraiyah Muneer</p>
+              </div>
+            </div>
             <a href="mailto:techticsclub@gmail.com">techticsclub@gmail.com</a>
             <a href="mailto:research@techticsclub.com">
               research@techticsclub.com
@@ -524,7 +685,7 @@ function ResearchAndDevelopment() {
         </section>
         <p className="airsc-disclaimer">
           TechTics Club is a private organization. AIRSC 2026 is operated as a
-          100% non-profit initiative.
+          100% non-profit, zero-fee initiative.
         </p>
       </div>
     </main>
