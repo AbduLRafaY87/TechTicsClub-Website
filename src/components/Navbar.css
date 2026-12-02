@@ -65,7 +65,8 @@
 }
 
 .navbar__section-link.is-active {
-  color: #4290ff;
+  background: rgb(22 114 249 / 14%);
+  color: #8cb8ff;
 }
 
 .navbar__section-link.is-active::after {
@@ -84,7 +85,8 @@
 }
 
 .navbar__sign-in.is-active {
-  color: #4290ff;
+  background: rgb(22 114 249 / 14%);
+  color: #8cb8ff;
 }
 
 .navbar__secondary {
@@ -131,8 +133,8 @@
 }
 
 .navbar__link.is-active {
-  background: var(--navbar-blue);
-  color: #fff;
+  background: white;
+  color: var(--navbar-navy);
 }
 
 @media (max-width: 700px) {
