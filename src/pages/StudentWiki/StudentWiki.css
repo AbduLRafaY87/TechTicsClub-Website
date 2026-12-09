@@ -1,10 +1,1039 @@
-.page--student-wiki {
-  min-height: 55vh;
-  padding: clamp(2rem, 6vw, 5rem) max(1.5rem, calc((100vw - 1160px) / 2));
-  color: #101d3c;
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+/* ==========================================================================
+   Student Wiki – every selector is prefixed with .wik so nothing leaks.
+   ========================================================================== */
+
+.wik {
+  --navy-950: #070f2b;
+  --navy-900: #0a1640;
+  --navy-800: #11205a;
+  --blue-600: #1d6bff;
+  --blue-500: #3a82ff;
+  --blue-100: #e6efff;
+  --ink: #0e1a3a;
+  --ink-soft: #4a5775;
+  --ink-mute: #7a86a3;
+  --line: #e3e8f2;
+  --surface: #fff;
+  --page: #f5f7fc;
+  --star: #f5a524;
+
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.page--student-wiki h1 {
+.wik *,
+.wik *::before,
+.wik *::after {
+  box-sizing: border-box;
+}
+
+.wik h1,
+.wik h2,
+.wik h3,
+.wik p,
+.wik ul,
+.wik ol,
+.wik dl,
+.wik dd,
+.wik dt {
   margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  padding: 0;
+}
+
+.wik ul,
+.wik ol {
+  list-style: none;
+}
+
+.wik button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.wik :focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 3px;
+}
+
+.wik-container {
+  width: min(1200px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.wik-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Shared
+   -------------------------------------------------------------------------- */
+
+.wik-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.wik-btn:active {
+  transform: scale(0.97);
+}
+
+.wik-btn--primary {
+  background: var(--blue-600);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(29, 107, 255, 0.8);
+}
+
+.wik-btn--primary:hover {
+  background: #0f56dd;
+}
+
+.wik-btn--dark {
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.wik-btn--dark:hover {
+  background: var(--blue-600);
+}
+
+.wik-btn--ghost {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--navy-900);
+}
+
+.wik-btn--ghost:hover {
+  border-color: var(--navy-900);
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.wik-btn--lg {
+  padding: 0.9rem 1.7rem;
+  font-size: 1rem;
+}
+
+.wik-head {
+  margin-bottom: 2rem;
+}
+
+.wik-head h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.wik-head p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.wik-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.wik-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+}
+
+.wik-imgfb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--navy-800), var(--hue, var(--blue-600)));
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.wik-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-600), #6c4cf1);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.wik-avatar--sm {
+  width: 36px;
+  height: 36px;
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.wik-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(180deg, var(--navy-950), var(--navy-900));
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(5.5rem, 9vw, 7.5rem);
+}
+
+.wik-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(480px 260px at 85% 20%, rgba(108, 76, 241, 0.4), transparent 70%),
+    radial-gradient(500px 280px at 10% 80%, rgba(58, 130, 255, 0.35), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 100%;
+}
+
+.wik-hero__inner {
+  display: grid;
+  justify-items: center;
+  animation: wik-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.wik-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.wik-hero__inner > p {
+  margin-top: 1rem;
+  max-width: 54ch;
+  color: #b8c4e6;
+  font-size: 1.08rem;
+}
+
+.wik-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin: 1.6rem 0 2rem;
+  color: #9fb0dd;
+}
+
+.wik-hero__stats strong {
+  color: #fff;
+}
+
+@keyframes wik-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Categories
+   -------------------------------------------------------------------------- */
+
+.wik-categories {
+  position: relative;
+  z-index: 1;
+  margin-top: -3.25rem;
+  padding: 2.25rem clamp(1.25rem, 3vw, 2.25rem) 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 30px 50px -36px rgba(10, 22, 64, 0.45);
+}
+
+.wik-cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.wik-cat {
+  --hue: var(--blue-600);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--page);
+  color: inherit;
+  text-align: left;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wik-cat:hover,
+.wik-cat.is-active {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: color-mix(in srgb, var(--hue) 50%, white);
+  box-shadow: 0 24px 36px -28px color-mix(in srgb, var(--hue) 70%, #0a1640);
+}
+
+.wik-cat.is-active {
+  box-shadow: 0 0 0 2px var(--hue), 0 24px 36px -28px color-mix(in srgb, var(--hue) 70%, #0a1640);
+}
+
+.wik-cat__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+
+.wik-cat__icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--hue) 13%, white);
+  color: var(--hue);
+}
+
+.wik-cat__count {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-mute);
+  font-size: 0.82rem;
+}
+
+.wik-cat__count strong {
+  color: var(--ink);
+}
+
+.wik-cat h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.wik-cat p {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.wik-cat__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--hue);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.wik-cat__cta svg {
+  transition: transform 0.2s ease;
+}
+
+.wik-cat:hover .wik-cat__cta svg {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Articles
+   -------------------------------------------------------------------------- */
+
+.wik-band {
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+  padding: clamp(3.25rem, 6vw, 4.75rem) 0;
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  scroll-margin-top: 5rem;
+}
+
+.wik-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.wik-select select {
+  height: 44px;
+  padding: 0 2.2rem 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%234a5775' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 0.9rem center;
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.wik-select select:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.wik-filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.wik-token {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--blue-100);
+  color: var(--blue-600);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.wik-filterbar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wik-articles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wik-article {
+  --hue: var(--blue-600);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wik-article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 40px -28px rgba(10, 22, 64, 0.5);
+}
+
+.wik-article__img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy-800), var(--hue));
+}
+
+.wik-article__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.wik-article:hover .wik-article__img img {
+  transform: scale(1.06);
+}
+
+.wik-article__img .wik-imgfb {
+  position: absolute;
+  inset: 0;
+  --hue: inherit;
+}
+
+.wik-article__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.65rem;
+  padding: 1.3rem 1.35rem 1.35rem;
+}
+
+.wik-article__tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.wik-pill {
+  padding: 0.12rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hue) 12%, white);
+  border: 1px solid color-mix(in srgb, var(--hue) 28%, white);
+  color: var(--hue);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.wik-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink-mute);
+  font-size: 0.82rem;
+}
+
+.wik-article h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.wik-article__body > p {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.wik-article__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.wik-by {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.wik-by span:last-child {
+  display: grid;
+  line-height: 1.25;
+}
+
+.wik-by strong {
+  font-size: 0.88rem;
+}
+
+.wik-by small {
+  color: var(--ink-mute);
+  font-size: 0.78rem;
+}
+
+.wik-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  color: var(--blue-600);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.wik-link svg {
+  transition: transform 0.2s ease;
+}
+
+.wik-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* the first article is the lead: wide, image on the left */
+.wik-article--lead {
+  grid-column: span 3;
+  flex-direction: row;
+}
+
+.wik-article--lead .wik-article__img {
+  flex: 0 0 52%;
+  aspect-ratio: auto;
+  min-height: 320px;
+}
+
+.wik-article--lead .wik-article__body {
+  justify-content: center;
+  padding: 2rem 2.25rem;
+}
+
+.wik-article--lead h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.015em;
+}
+
+.wik-article--lead .wik-article__body > p {
+  font-size: 1.02rem;
+}
+
+.wik-article--lead .wik-article__foot {
+  margin-top: 0.6rem;
+}
+
+.wik-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 3.25rem 1rem;
+  text-align: center;
+  border: 1px dashed #c4cde3;
+  border-radius: 18px;
+  background: var(--page);
+}
+
+.wik-empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.wik-empty p {
+  margin-bottom: 0.6rem;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Contributors leaderboard
+   -------------------------------------------------------------------------- */
+
+.wik-board {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wik-person {
+  display: grid;
+  grid-template-columns: 38px 56px minmax(0, 1.2fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wik-person:hover {
+  border-color: #b9ccf5;
+  box-shadow: 0 18px 30px -24px rgba(10, 22, 64, 0.45);
+}
+
+.wik-rank {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink-mute);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.wik-rank--1 {
+  background: #fff3cf;
+  color: #a06a00;
+}
+
+.wik-rank--2 {
+  background: #e9edf5;
+  color: #55607a;
+}
+
+.wik-rank--3 {
+  background: #fbe3d3;
+  color: #a2511f;
+}
+
+.wik-person h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.wik-person__id p {
+  color: var(--blue-600);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.wik-person__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.wik-person__stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+
+.wik-person__stats dd {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.wik-person__stats dt {
+  color: var(--ink-mute);
+  font-size: 0.78rem;
+}
+
+.wik-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.wik-rating svg {
+  color: var(--star);
+}
+
+/* --------------------------------------------------------------------------
+   Search
+   -------------------------------------------------------------------------- */
+
+.wik-search {
+  padding: clamp(3.5rem, 6vw, 4.75rem) 0;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(600px 240px at 100% 0%, rgba(58, 130, 255, 0.3), transparent 70%),
+    linear-gradient(180deg, var(--navy-900), var(--navy-950));
+}
+
+.wik-search__inner {
+  display: grid;
+  justify-items: center;
+}
+
+.wik-search h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.wik-search p {
+  margin-top: 0.7rem;
+  color: #b8c4e6;
+}
+
+.wik-searchbox {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: min(620px, 100%);
+  height: 58px;
+  margin-top: 1.75rem;
+  padding: 0 0.5rem 0 1.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #b8c4e6;
+}
+
+.wik-searchbox:focus-within {
+  box-shadow: 0 0 0 4px rgba(58, 130, 255, 0.4);
+}
+
+.wik-searchbox input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+}
+
+.wik-searchbox input::placeholder {
+  color: #8d9cc9;
+}
+
+.wik-searchbox button {
+  height: 44px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-600);
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.wik-searchbox button:hover {
+  background: #0f56dd;
+}
+
+/* --------------------------------------------------------------------------
+   Contribute
+   -------------------------------------------------------------------------- */
+
+.wik-contribute {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.wik-contribute h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.wik-contribute__copy > p {
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.wik-contribute ul {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.wik-contribute li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.wik-contribute li > span:last-child {
+  display: grid;
+  line-height: 1.4;
+}
+
+.wik-contribute li small {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.wik-tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  color: #fff;
+}
+
+.wik-contribute__media {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy-800), var(--blue-600));
+  box-shadow: 0 40px 60px -40px rgba(10, 22, 64, 0.7);
+}
+
+.wik-contribute__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wik-contribute__badge {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1.1rem;
+  display: grid;
+  padding: 0.7rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.25;
+  backdrop-filter: blur(8px);
+}
+
+.wik-contribute__badge strong {
+  color: var(--blue-600);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .wik-cats,
+  .wik-articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wik-article--lead {
+    grid-column: span 2;
+  }
+
+  .wik-person {
+    grid-template-columns: 38px 56px minmax(0, 1fr) auto;
+  }
+
+  .wik-person__stats {
+    grid-column: 3 / -1;
+    grid-row: 2;
+  }
+
+  .wik-person .wik-btn {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .wik-contribute {
+    grid-template-columns: 1fr;
+  }
+
+  .wik-contribute__media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .wik-article--lead {
+    flex-direction: column;
+  }
+
+  .wik-article--lead .wik-article__img {
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .wik-article--lead .wik-article__body {
+    padding: 1.3rem 1.35rem 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .wik-container {
+    width: min(1200px, 100% - 2rem);
+  }
+
+  .wik-cats,
+  .wik-articles {
+    grid-template-columns: 1fr;
+  }
+
+  .wik-article--lead {
+    grid-column: auto;
+  }
+
+  .wik-categories {
+    padding: 1.5rem 1rem 1.75rem;
+  }
+
+  .wik-person {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .wik-rank {
+    display: none;
+  }
+
+  .wik-person__stats {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .wik-person .wik-btn {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .wik-person .wik-avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .wik-searchbox {
+    height: 54px;
+    padding-left: 1rem;
+  }
+
+  .wik-searchbox button {
+    padding: 0 1.1rem;
+  }
+
+  .wik-controls,
+  .wik-select,
+  .wik-select select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wik *,
+  .wik *::before,
+  .wik *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
