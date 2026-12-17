@@ -1128,6 +1128,258 @@
   text-align: center;
 }
 
+/* Pilot Projects Section */
+.airsc-projects__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.airsc-projects__stats div {
+  padding: 18px 20px;
+  border: 1px solid var(--airsc-line);
+  background: #fff;
+}
+
+.airsc-projects__stats strong {
+  display: block;
+  color: var(--airsc-ink);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.airsc-projects__stats span {
+  color: var(--airsc-muted);
+  font-size: 11px;
+}
+
+.airsc-projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.airsc-projects__filters button {
+  padding: 8px 16px;
+  border: 1px solid #b8c3d6;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--airsc-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.airsc-projects__filters button:hover {
+  border-color: var(--airsc-ink);
+}
+
+.airsc-projects__filters button[aria-pressed='true'] {
+  border-color: #142346;
+  background: #142346;
+  color: #fff;
+}
+
+.airsc-projects__filters button:focus-visible {
+  outline: 2px solid #8cb8ff;
+  outline-offset: 3px;
+}
+
+.airsc-projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.airsc-project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--airsc-line);
+  background: #fff;
+}
+
+.airsc-project::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--project-color);
+  content: '';
+}
+
+.airsc-project--soon {
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.airsc-project__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #142346 0%, #1d3363 100%);
+  color: #a8b7d1;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.airsc-project__media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.airsc-project__crew {
+  position: absolute;
+  bottom: -26px;
+  left: 18px;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid var(--project-color);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--airsc-muted);
+  font-size: 9px;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: none;
+}
+
+.airsc-project__crew img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.airsc-project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 40px 22px 20px;
+}
+
+.airsc-project h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--airsc-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.airsc-project__icon {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--project-color) 22%, #fff);
+  font-size: 17px;
+}
+
+.airsc-project__school {
+  margin: 6px 0 0;
+  color: var(--airsc-muted);
+  font-size: 11px;
+}
+
+.airsc-project__description {
+  margin: 12px 0 0;
+  color: var(--airsc-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.airsc-project__ai {
+  align-self: flex-start;
+  margin: 14px 0 0;
+  padding: 4px 10px;
+  border: 1px solid var(--project-color);
+  border-radius: 6px;
+  color: var(--airsc-ink);
+  font-size: 11px;
+}
+
+.airsc-project__ai::before {
+  content: '🤖 ';
+}
+
+.airsc-project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+}
+
+.airsc-project__links a {
+  color: #81601b;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.airsc-project__links a:hover {
+  color: var(--airsc-blue);
+  text-decoration: underline;
+}
+
+.airsc-project__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--airsc-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.airsc-project__status {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--project-color);
+  color: #0c1630;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .airsc-projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .airsc-projects__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .airsc-projects__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .airsc-pillar-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

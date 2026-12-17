@@ -1,9 +1,164 @@
+import { useState } from 'react'
 import './ResearchAndDevelopment.css'
 
 // TODO: Replace these placeholder URLs and image paths with your actual assets
 const AIRSC_FORM_URL = 'https://forms.gle/your-airsc-registration-form'
 const STUDENT_WIKI_URL = 'https://wiki.techticsclub.com' // Student project upload & archive wiki
 const COORDINATOR_PHOTO_URL = '' // e.g., '/images/durraiyah-muneer.jpg'
+
+// ---------------------------------------------------------------------------
+// AIRSC 2026 PILOT PROJECTS
+// To add or edit a team, change an entry below. Nothing else needs touching.
+//  - status: 'demo' (Demo-ready) or 'proto' (Prototype / coming soon)
+//  - prototypeImage / teamImage: put files in /public/images/airsc/ and use
+//    e.g. '/images/airsc/sehattrack-prototype.jpg'. Leave '' to show a placeholder.
+//  - demoUrl: the hosted (Vercel) app link. driveUrl: Google Drive folder.
+//    paperUrl: research paper PDF. Leave '' to hide the button.
+// ---------------------------------------------------------------------------
+const pilotStats = [
+  { value: '9', label: 'teams' },
+  { value: '22', label: 'innovators' },
+  { value: '2', label: 'schools' },
+  { value: '1', label: 'big showcase' },
+]
+
+const pilotProjects = [
+  {
+    id: 'sehattrackai',
+    name: 'SehatTrackAI',
+    icon: '📏',
+    color: '#2ec4b6',
+    school: 'IISAR Foundation Higher Secondary School',
+    description:
+      'Tracks growing kids’ health records, supports health workers, and gives full analysis and tips for weak or malnourished children.',
+    members: ['Maryam Nasir', 'Uzair Ahmed', 'Abeeha Ghouri'],
+    status: 'demo',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'drytechai',
+    name: 'DryTechAI',
+    icon: '🌬️',
+    color: '#ff9f1c',
+    school: 'IISAR Foundation Higher Secondary School',
+    description:
+      'A low-cost, AI-based smart dehydrator that keeps drying hygienic and controlled in any weather. Built for home-based small entrepreneurs.',
+    members: ['Hunain', 'Jasim', 'Ibrahim'],
+    status: 'demo',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'foodiqai',
+    name: 'FoodIQ AI',
+    icon: '🥗',
+    color: '#8ac926',
+    school: 'IISAR Foundation Higher Secondary School',
+    description:
+      'A smart food monitoring system that watches your fridge, pantry and ready-to-eat food, tracks eating patterns, suggests healthy hassle-free recipes and sends alerts. Sensors detect spoilage, and a keypad with an LCD screen lets you pick options.',
+    members: ['M. Ahmed', 'M. Affan', 'M. Taqi'],
+    status: 'demo',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'echoguardai',
+    name: 'EchoGuardAI',
+    icon: '🦟',
+    color: '#3a86ff',
+    school: 'IISAR Foundation Higher Secondary School',
+    description:
+      'An AI-based dengue and malaria prevention and care system. It detects mosquitoes and stagnant water, sends alerts, and shows nearby hospitals and pharmacies.',
+    members: ['Noorah', 'Shufa', 'Ayesha'],
+    status: 'demo',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'sentinalai',
+    name: 'Sentinal AI',
+    icon: '📦',
+    color: '#ff4d6d',
+    school: 'IISAR Foundation Higher Secondary School',
+    description:
+      'A smart belongings reminder box. An AI camera detects and tags newly bought items, while an RFID sensor and limit switch track them and remind you about misplaced things.',
+    members: ['Syed Shafay Bin Danish', 'S.M. Ebad Haider', 'S. Amna Batool'],
+    status: 'demo',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'carevault',
+    name: 'Smart Lock Medicine Reminder Box',
+    icon: '💊',
+    color: '#9b5de5',
+    school: 'Endeavours Academy',
+    description:
+      'A smart-lock medicine box built on an Arduino Uno with a keypad, LCD screen and buzzer. It keeps medicines secured and reminds users when it is time to take them, and it works together with the CareVault app.',
+    members: [],
+    status: 'proto',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'team-7',
+    name: 'Team 7',
+    icon: '🛰️',
+    color: '#00bbf9',
+    school: 'School name',
+    description: 'Project details coming soon.',
+    members: [],
+    status: 'proto',
+    placeholder: true,
+  },
+  {
+    id: 'team-8',
+    name: 'Team 8',
+    icon: '💡',
+    color: '#e0b400',
+    school: 'School name',
+    description: 'Project details coming soon.',
+    members: [],
+    status: 'proto',
+    placeholder: true,
+  },
+  {
+    id: 'team-9',
+    name: 'Team 9',
+    icon: '🔋',
+    color: '#f15bb5',
+    school: 'School name',
+    description: 'Project details coming soon.',
+    members: [],
+    status: 'proto',
+    placeholder: true,
+  },
+]
+
+const projectFilters = [
+  { key: 'all', label: 'All' },
+  { key: 'demo', label: 'Demo-ready' },
+  { key: 'proto', label: 'Prototype' },
+]
 
 const galleryItems = [
   {
@@ -146,6 +301,11 @@ const deliverables = [
 ]
 
 function ResearchAndDevelopment() {
+  const [projectFilter, setProjectFilter] = useState('all')
+  const visibleProjects = pilotProjects.filter(
+    (project) => projectFilter === 'all' || project.status === projectFilter,
+  )
+
   return (
     <main className="airsc-page">
       <section className="airsc-hero" id="overview">
@@ -216,6 +376,7 @@ function ResearchAndDevelopment() {
           <a href="#mission">Mission</a>
           <a href="#ecosystem">Partners</a>
           <a href="#outcomes">Student outcomes</a>
+          <a href="#projects">Pilot projects</a>
           <a href="#gallery">Gallery</a>
           <a href="#journey">The journey</a>
           <a href="#investment">Participation</a>
@@ -396,6 +557,136 @@ function ResearchAndDevelopment() {
           </p>
         </section>
 
+        <section
+          className="airsc-section airsc-projects"
+          id="projects"
+          aria-labelledby="airsc-projects-title"
+        >
+          <div className="airsc-section-heading airsc-section-heading--split">
+            <div>
+              <p className="airsc-kicker">04 / AIRSC 2026 pilot</p>
+              <h2 id="airsc-projects-title">
+                Young minds. <span>Real AI.</span>
+              </h2>
+              <p>
+                Innovators from two schools, working in nine teams, spent the
+                AIRSC 2026 pilot turning everyday problems into working AI
+                prototypes, from smart drains to health trackers.
+              </p>
+            </div>
+            <p>Meet the student teams and the problems they set out to solve.</p>
+          </div>
+
+          <div className="airsc-projects__stats">
+            {pilotStats.map((stat) => (
+              <div key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="airsc-projects__filters"
+            role="group"
+            aria-label="Filter teams by stage"
+          >
+            {projectFilters.map((filter) => (
+              <button
+                key={filter.key}
+                type="button"
+                aria-pressed={projectFilter === filter.key}
+                onClick={() => setProjectFilter(filter.key)}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="airsc-projects__grid">
+            {visibleProjects.map((project) => (
+              <article
+                className={`airsc-project${project.placeholder ? ' airsc-project--soon' : ''}`}
+                key={project.id}
+                style={{ '--project-color': project.color }}
+              >
+                <div className="airsc-project__media">
+                  {project.prototypeImage ? (
+                    <img
+                      src={project.prototypeImage}
+                      alt={`${project.name} prototype`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span>Prototype photo</span>
+                  )}
+                  <div className="airsc-project__crew">
+                    {project.teamImage ? (
+                      <img
+                        src={project.teamImage}
+                        alt={`${project.name} team`}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span>Team photo</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="airsc-project__body">
+                  <h3>
+                    <span className="airsc-project__icon" aria-hidden="true">
+                      {project.icon}
+                    </span>
+                    {project.name}
+                  </h3>
+                  <p className="airsc-project__school">{project.school}</p>
+                  <p className="airsc-project__description">
+                    {project.description}
+                  </p>
+
+                  {!project.placeholder && (
+                    <p className="airsc-project__ai">Built-in AI assistant</p>
+                  )}
+
+                  {(project.demoUrl || project.paperUrl || project.driveUrl) && (
+                    <div className="airsc-project__links">
+                      {project.demoUrl && (
+                        <a href={project.demoUrl} target="_blank" rel="noreferrer">
+                          Live demo ↗
+                        </a>
+                      )}
+                      {project.paperUrl && (
+                        <a href={project.paperUrl} target="_blank" rel="noreferrer">
+                          Research paper ↗
+                        </a>
+                      )}
+                      {project.driveUrl && (
+                        <a href={project.driveUrl} target="_blank" rel="noreferrer">
+                          Project files ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="airsc-project__footer">
+                    <span>
+                      {project.members.length
+                        ? project.members.join(', ')
+                        : project.placeholder
+                          ? ''
+                          : 'Team members to be added'}
+                    </span>
+                    <span className="airsc-project__status">
+                      {project.status === 'demo' ? 'Demo-ready' : 'Prototype'}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* NEW: Photo Gallery Section */}
         <section
           className="airsc-section airsc-gallery"
@@ -404,7 +695,7 @@ function ResearchAndDevelopment() {
         >
           <div className="airsc-section-heading airsc-section-heading--split">
             <div>
-              <p className="airsc-kicker">04 / Program in action</p>
+              <p className="airsc-kicker">05 / Program in action</p>
               <h2 id="airsc-gallery-title">
                 Inside the labs &amp; <span>community.</span>
               </h2>
@@ -448,7 +739,7 @@ function ResearchAndDevelopment() {
         >
           <div className="airsc-section-heading airsc-section-heading--split">
             <div>
-              <p className="airsc-kicker">05 / Operational roadmap</p>
+              <p className="airsc-kicker">06 / Operational roadmap</p>
               <h2 id="airsc-roadmap-title">
                 Five months from <span>idea to impact.</span>
               </h2>
@@ -478,7 +769,7 @@ function ResearchAndDevelopment() {
           aria-labelledby="airsc-investment-title"
         >
           <div className="airsc-section-heading">
-            <p className="airsc-kicker">06 / Open access &amp; support</p>
+            <p className="airsc-kicker">07 / Open access &amp; support</p>
             <h2 id="airsc-investment-title">
               100% free. Built to be <span>accessible.</span>
             </h2>
@@ -556,7 +847,7 @@ function ResearchAndDevelopment() {
           aria-labelledby="airsc-ownership-title"
         >
           <div className="airsc-ownership__copy">
-            <p className="airsc-kicker">07 / Governance · non-negotiable</p>
+            <p className="airsc-kicker">08 / Governance · non-negotiable</p>
             <h2 id="airsc-ownership-title">
               Student work. <span>Student-owned.</span>
             </h2>
@@ -596,7 +887,7 @@ function ResearchAndDevelopment() {
           aria-labelledby="airsc-values-title"
         >
           <div className="airsc-section-heading">
-            <p className="airsc-kicker">08 / Why partner with AIRSC</p>
+            <p className="airsc-kicker">09 / Why partner with AIRSC</p>
             <h2 id="airsc-values-title">
               A legacy that <span>keeps moving.</span>
             </h2>
