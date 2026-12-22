@@ -4,7 +4,7 @@ import './ResearchAndDevelopment.css'
 // TODO: Replace these placeholder URLs and image paths with your actual assets
 const AIRSC_FORM_URL = 'https://forms.gle/your-airsc-registration-form'
 const STUDENT_WIKI_URL = 'https://wiki.techticsclub.com' // Student project upload & archive wiki
-const COORDINATOR_PHOTO_URL = '' // e.g., '/images/durraiyah-muneer.jpg'
+const COORDINATOR_PHOTO_URL = '/images/miss.jfif'
 
 // ---------------------------------------------------------------------------
 // AIRSC 2026 PILOT PROJECTS
@@ -91,7 +91,7 @@ const pilotProjects = [
       'An AI-based dengue and malaria prevention and care system. It detects mosquitoes and stagnant water, sends alerts, and shows nearby hospitals and pharmacies.',
     tech: ['Mosquito detection', 'Stagnant water', 'Alerts', 'Hospital finder'],
     results: [],
-    members: ['Noorah', 'Amna', 'Shifa', 'Ayesha'],
+    members: ['Noorah', 'Shifa', 'Ayesha'],
     status: 'demo',
     prototypeImage: '',
     teamImage: '',
@@ -137,6 +137,60 @@ const pilotProjects = [
     driveUrl: '',
     paperUrl: '',
   },
+  {
+    id: 'smart-spice-rotator',
+    name: 'Smart Spice Rotator',
+    icon: '\u{1f336}\ufe0f',
+    color: '#e76f51',
+    school: '',
+    problem: '',
+    description: 'A smart rotator designed to help organize and access spices.',
+    tech: [],
+    results: [],
+    members: ['M. Wassey'],
+    status: '',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'autonomous-waste-segregating-robotic-arm',
+    name: 'Autonomous Waste Segregating Robotic Arm',
+    icon: '\u{1f916}',
+    color: '#2a9d8f',
+    school: '',
+    problem: '',
+    description: 'An autonomous robotic arm designed to separate waste into categories.',
+    tech: [],
+    results: [],
+    members: ['S.M. Zayan Sheraz', 'S.M. Muneeb Sheraz'],
+    status: '',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
+  {
+    id: 'smart-anxiety-diffuser',
+    name: 'Smart Anxiety Diffuser',
+    icon: '\u{1f33f}',
+    color: '#8e7dbe',
+    school: '',
+    problem: '',
+    description: 'A smart diffuser designed to support a calming environment.',
+    tech: [],
+    results: [],
+    members: ['Wali Muhammed', 'S.M. Hunain Alam'],
+    status: '',
+    prototypeImage: '',
+    teamImage: '',
+    demoUrl: '',
+    driveUrl: '',
+    paperUrl: '',
+  },
 ]
 
 const projectFilters = [
@@ -147,7 +201,7 @@ const projectFilters = [
 
 const pilotStats = [
   { value: pilotProjects.length, label: 'teams' },
-  { value: new Set(pilotProjects.map((p) => p.school)).size, label: 'schools' },
+  { value: new Set(pilotProjects.map((p) => p.school).filter(Boolean)).size, label: 'schools' },
   { value: pilotProjects.filter((p) => p.status === 'demo').length, label: 'demo-ready' },
 ]
 
@@ -639,15 +693,17 @@ function ResearchAndDevelopment() {
                   <span className="airsc-project__number">
                     {String(pilotProjects.indexOf(project) + 1).padStart(2, '0')}
                   </span>
-                  <span
-                    className={`airsc-project__status airsc-project__status--${project.status}`}
-                  >
-                    {project.status === 'demo' ? 'Demo-ready' : 'Prototype'}
-                  </span>
+                  {project.status && (
+                    <span
+                      className={`airsc-project__status airsc-project__status--${project.status}`}
+                    >
+                      {project.status === 'demo' ? 'Demo-ready' : 'Prototype'}
+                    </span>
+                  )}
                 </div>
 
                 <div className="airsc-project__body">
-                  <p className="airsc-project__school">{project.school}</p>
+                  {project.school && <p className="airsc-project__school">{project.school}</p>}
                   <h3>{project.name}</h3>
 
                   {project.problem && (
