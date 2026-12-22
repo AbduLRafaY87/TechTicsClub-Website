@@ -8,29 +8,31 @@ const COORDINATOR_PHOTO_URL = '' // e.g., '/images/durraiyah-muneer.jpg'
 
 // ---------------------------------------------------------------------------
 // AIRSC 2026 PILOT PROJECTS
-// To add or edit a team, change an entry below. Nothing else needs touching.
-//  - status: 'demo' (Demo-ready) or 'proto' (Prototype / coming soon)
-//  - prototypeImage / teamImage: put files in /public/images/airsc/ and use
-//    e.g. '/images/airsc/sehattrack-prototype.jpg'. Leave '' to show a placeholder.
-//  - demoUrl: the hosted (Vercel) app link. driveUrl: Google Drive folder.
-//    paperUrl: research paper PDF. Leave '' to hide the button.
+// Edit this list to add or update a team. Every field except name, icon,
+// color, school, status and description is optional: empty fields are hidden.
+//  - problem:  one or two sentences on the real-world problem (from proposal)
+//  - tech:     short chips, e.g. 'Arduino Uno', 'RFID', 'Computer vision'
+//  - results:  short chips for measured outcomes, e.g. '92% accuracy'
+//  - status:   'demo' (Demo-ready) or 'proto' (Prototype)
+//  - images:   save files in /public/images/airsc/ then set the path, e.g.
+//              prototypeImage: '/images/airsc/drytechai-prototype.jpg'
+//              teamImage:      '/images/airsc/drytechai-team.jpg'
+//              (leave '' and a neat placeholder is shown instead)
+//  - teamName: optional, e.g. 'Team AI Creators'
+//  - demoUrl (hosted app), paperUrl (research paper PDF), driveUrl (files)
 // ---------------------------------------------------------------------------
-const pilotStats = [
-  { value: '9', label: 'teams' },
-  { value: '22', label: 'innovators' },
-  { value: '2', label: 'schools' },
-  { value: '1', label: 'big showcase' },
-]
-
 const pilotProjects = [
   {
     id: 'sehattrackai',
-    name: 'SehatTrackAI',
+    name: 'Sehat Track AI',
     icon: '📏',
     color: '#2ec4b6',
     school: 'IISAR Foundation Higher Secondary School',
+    problem: '',
     description:
       'Tracks growing kids’ health records, supports health workers, and gives full analysis and tips for weak or malnourished children.',
+    tech: ['Health records', 'Growth tracking', 'AI analysis'],
+    results: [],
     members: ['Maryam Nasir', 'Uzair Ahmed', 'Abeeha Ghouri'],
     status: 'demo',
     prototypeImage: '',
@@ -41,12 +43,15 @@ const pilotProjects = [
   },
   {
     id: 'drytechai',
-    name: 'DryTechAI',
+    name: 'DryTech AI',
     icon: '🌬️',
     color: '#ff9f1c',
     school: 'IISAR Foundation Higher Secondary School',
+    problem: '',
     description:
       'A low-cost, AI-based smart dehydrator that keeps drying hygienic and controlled in any weather. Built for home-based small entrepreneurs.',
+    tech: ['Smart dehydrator', 'AI control', 'Low-cost'],
+    results: [],
     members: ['Hunain', 'Jasim', 'Ibrahim'],
     status: 'demo',
     prototypeImage: '',
@@ -61,8 +66,12 @@ const pilotProjects = [
     icon: '🥗',
     color: '#8ac926',
     school: 'IISAR Foundation Higher Secondary School',
+    problem: '',
     description:
-      'A smart food monitoring system that watches your fridge, pantry and ready-to-eat food, tracks eating patterns, suggests healthy hassle-free recipes and sends alerts. Sensors detect spoilage, and a keypad with an LCD screen lets you pick options.',
+      'A smart food monitoring system that watches your fridge, pantry and ready-to-eat food, tracks eating patterns, suggests healthy hassle-free recipes and sends alerts.',
+    tech: ['Spoilage sensors', 'Keypad + LCD', 'Recipe suggestions', 'Alerts'],
+    results: [],
+    teamName: 'Team AI Creators',
     members: ['M. Ahmed', 'M. Affan', 'M. Taqi'],
     status: 'demo',
     prototypeImage: '',
@@ -72,14 +81,17 @@ const pilotProjects = [
     paperUrl: '',
   },
   {
-    id: 'echoguardai',
-    name: 'EchoGuardAI',
+    id: 'ecoguardai',
+    name: 'EcoGuard AI',
     icon: '🦟',
     color: '#3a86ff',
     school: 'IISAR Foundation Higher Secondary School',
+    problem: '',
     description:
       'An AI-based dengue and malaria prevention and care system. It detects mosquitoes and stagnant water, sends alerts, and shows nearby hospitals and pharmacies.',
-    members: ['Noorah', 'Shufa', 'Ayesha'],
+    tech: ['Mosquito detection', 'Stagnant water', 'Alerts', 'Hospital finder'],
+    results: [],
+    members: ['Noorah', 'Amna', 'Shifa', 'Ayesha'],
     status: 'demo',
     prototypeImage: '',
     teamImage: '',
@@ -88,13 +100,16 @@ const pilotProjects = [
     paperUrl: '',
   },
   {
-    id: 'sentinalai',
-    name: 'Sentinal AI',
+    id: 'sentinelai',
+    name: 'Sentinel AI',
     icon: '📦',
     color: '#ff4d6d',
     school: 'IISAR Foundation Higher Secondary School',
+    problem: '',
     description:
       'A smart belongings reminder box. An AI camera detects and tags newly bought items, while an RFID sensor and limit switch track them and remind you about misplaced things.',
+    tech: ['AI camera', 'RFID', 'Limit switch', 'Reminders'],
+    results: [],
     members: ['Syed Shafay Bin Danish', 'S.M. Ebad Haider', 'S. Amna Batool'],
     status: 'demo',
     prototypeImage: '',
@@ -109,8 +124,11 @@ const pilotProjects = [
     icon: '💊',
     color: '#9b5de5',
     school: 'Endeavours Academy',
+    problem: '',
     description:
-      'A smart-lock medicine box built on an Arduino Uno with a keypad, LCD screen and buzzer. It keeps medicines secured and reminds users when it is time to take them, and it works together with the CareVault app.',
+      'A smart-lock medicine box that keeps medicines secured and reminds users when it is time to take them, working together with the CareVault app.',
+    tech: ['Arduino Uno', 'Keypad', 'LCD', 'Buzzer', 'Solenoid lock', 'CareVault app'],
+    results: [],
     members: [],
     status: 'proto',
     prototypeImage: '',
@@ -119,39 +137,6 @@ const pilotProjects = [
     driveUrl: '',
     paperUrl: '',
   },
-  {
-    id: 'team-7',
-    name: 'Team 7',
-    icon: '🛰️',
-    color: '#00bbf9',
-    school: 'School name',
-    description: 'Project details coming soon.',
-    members: [],
-    status: 'proto',
-    placeholder: true,
-  },
-  {
-    id: 'team-8',
-    name: 'Team 8',
-    icon: '💡',
-    color: '#e0b400',
-    school: 'School name',
-    description: 'Project details coming soon.',
-    members: [],
-    status: 'proto',
-    placeholder: true,
-  },
-  {
-    id: 'team-9',
-    name: 'Team 9',
-    icon: '🔋',
-    color: '#f15bb5',
-    school: 'School name',
-    description: 'Project details coming soon.',
-    members: [],
-    status: 'proto',
-    placeholder: true,
-  },
 ]
 
 const projectFilters = [
@@ -159,6 +144,21 @@ const projectFilters = [
   { key: 'demo', label: 'Demo-ready' },
   { key: 'proto', label: 'Prototype' },
 ]
+
+const pilotStats = [
+  { value: pilotProjects.length, label: 'teams' },
+  { value: new Set(pilotProjects.map((p) => p.school)).size, label: 'schools' },
+  { value: pilotProjects.filter((p) => p.status === 'demo').length, label: 'demo-ready' },
+]
+
+const getInitials = (name) =>
+  name
+    .replace(/\./g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
 
 const galleryItems = [
   {
@@ -299,6 +299,20 @@ const deliverables = [
       'Certificates for every participant, with awards, scholarships, and internship pathways for top work.',
   },
 ]
+
+function ProjectImage({ src, alt, className, fallback }) {
+  const [failedSrc, setFailedSrc] = useState('')
+  if (!src || failedSrc === src) return fallback
+  return (
+    <img
+      className={className}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailedSrc(src)}
+    />
+  )
+}
 
 function ResearchAndDevelopment() {
   const [projectFilter, setProjectFilter] = useState('all')
@@ -566,24 +580,22 @@ function ResearchAndDevelopment() {
             <div>
               <p className="airsc-kicker">04 / AIRSC 2026 pilot</p>
               <h2 id="airsc-projects-title">
-                Young minds. <span>Real AI.</span>
+                Student projects. <span>Real problems.</span>
               </h2>
               <p>
-                Innovators from two schools, working in nine teams, spent the
-                AIRSC 2026 pilot turning everyday problems into working AI
-                prototypes, from smart drains to health trackers.
+                Teams from the AIRSC 2026 pilot turned everyday problems in
+                health, food, safety and home life into working AI and
+                electronics prototypes.
               </p>
             </div>
-            <p>Meet the student teams and the problems they set out to solve.</p>
-          </div>
-
-          <div className="airsc-projects__stats">
-            {pilotStats.map((stat) => (
-              <div key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
+            <div className="airsc-projects__stats">
+              {pilotStats.map((stat) => (
+                <div key={stat.label}>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div
@@ -606,47 +618,66 @@ function ResearchAndDevelopment() {
           <div className="airsc-projects__grid">
             {visibleProjects.map((project) => (
               <article
-                className={`airsc-project${project.placeholder ? ' airsc-project--soon' : ''}`}
+                className="airsc-project"
                 key={project.id}
                 style={{ '--project-color': project.color }}
               >
-                <div className="airsc-project__media">
-                  {project.prototypeImage ? (
-                    <img
-                      src={project.prototypeImage}
-                      alt={`${project.name} prototype`}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span>Prototype photo</span>
-                  )}
-                  <div className="airsc-project__crew">
-                    {project.teamImage ? (
-                      <img
-                        src={project.teamImage}
-                        alt={`${project.name} team`}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span>Team photo</span>
-                    )}
-                  </div>
+                <div className="airsc-project__header">
+                  <ProjectImage
+                    className="airsc-project__photo"
+                    src={project.prototypeImage}
+                    alt={`${project.name} prototype`}
+                    fallback={
+                      <div className="airsc-project__placeholder">
+                        <span className="airsc-project__icon" aria-hidden="true">
+                          {project.icon}
+                        </span>
+                        <small>Prototype photo coming soon</small>
+                      </div>
+                    }
+                  />
+                  <span className="airsc-project__number">
+                    {String(pilotProjects.indexOf(project) + 1).padStart(2, '0')}
+                  </span>
+                  <span
+                    className={`airsc-project__status airsc-project__status--${project.status}`}
+                  >
+                    {project.status === 'demo' ? 'Demo-ready' : 'Prototype'}
+                  </span>
                 </div>
 
                 <div className="airsc-project__body">
-                  <h3>
-                    <span className="airsc-project__icon" aria-hidden="true">
-                      {project.icon}
-                    </span>
-                    {project.name}
-                  </h3>
                   <p className="airsc-project__school">{project.school}</p>
-                  <p className="airsc-project__description">
-                    {project.description}
-                  </p>
+                  <h3>{project.name}</h3>
 
-                  {!project.placeholder && (
-                    <p className="airsc-project__ai">Built-in AI assistant</p>
+                  {project.problem && (
+                    <div className="airsc-project__block">
+                      <span>The problem</span>
+                      <p>{project.problem}</p>
+                    </div>
+                  )}
+                  <div className="airsc-project__block">
+                    <span>{project.problem ? 'The solution' : 'What it does'}</span>
+                    <p>{project.description}</p>
+                  </div>
+
+                  {project.tech.length > 0 && (
+                    <ul className="airsc-project__chips" aria-label="Key features">
+                      {project.tech.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {project.results && project.results.length > 0 && (
+                    <ul
+                      className="airsc-project__chips airsc-project__chips--results"
+                      aria-label="Results"
+                    >
+                      {project.results.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   )}
 
                   {(project.demoUrl || project.paperUrl || project.driveUrl) && (
@@ -663,23 +694,41 @@ function ResearchAndDevelopment() {
                       )}
                       {project.driveUrl && (
                         <a href={project.driveUrl} target="_blank" rel="noreferrer">
-                          Project files ↗
+                          View project files on Drive ↗
                         </a>
                       )}
                     </div>
                   )}
 
-                  <div className="airsc-project__footer">
-                    <span>
-                      {project.members.length
-                        ? project.members.join(', ')
-                        : project.placeholder
-                          ? ''
-                          : 'Team members to be added'}
-                    </span>
-                    <span className="airsc-project__status">
-                      {project.status === 'demo' ? 'Demo-ready' : 'Prototype'}
-                    </span>
+                  <div className="airsc-project__team">
+                    <ProjectImage
+                      className="airsc-project__teamphoto"
+                      src={project.teamImage}
+                      alt={`${project.name} team`}
+                      fallback={
+                        <span
+                          className="airsc-project__teamphoto airsc-project__teamphoto--empty"
+                          title="Team photo coming soon"
+                        >
+                          <span aria-hidden="true">👥</span>
+                        </span>
+                      }
+                    />
+                    <div className="airsc-project__teaminfo">
+                      <p>
+                        <span>{project.teamName || 'Team'}</span>
+                        {project.members.length > 0
+                          ? project.members.join(', ')
+                          : 'Members to be added'}
+                      </p>
+                      {project.members.length > 0 && (
+                        <ul className="airsc-project__avatars" aria-hidden="true">
+                          {project.members.map((member) => (
+                            <li key={member}>{getInitials(member)}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>
