@@ -214,33 +214,6 @@ const getInitials = (name) =>
     .map((part) => part[0].toUpperCase())
     .join('')
 
-const galleryItems = [
-  {
-    id: '01',
-    title: 'Robotics & Hardware Prototyping',
-    caption: 'Students building and testing sensor-driven systems during lab sessions.',
-    imageUrl: '', // e.g., '/images/airsc-robotics.jpg'
-  },
-  {
-    id: '02',
-    title: 'AI & Machine Learning Workshops',
-    caption: 'Weekly live mentorship sessions guiding teams from dataset to model.',
-    imageUrl: '', // e.g., '/images/airsc-ai-workshop.jpg'
-  },
-  {
-    id: '03',
-    title: 'Peer Review & Research Writing',
-    caption: 'Documenting experimental results into structured student research papers.',
-    imageUrl: '', // e.g., '/images/airsc-research.jpg'
-  },
-  {
-    id: '04',
-    title: 'National Conference Showcase',
-    caption: 'Live demonstrations before industry judges, sponsors, and educators.',
-    imageUrl: '', // e.g., '/images/airsc-showcase.jpg'
-  },
-]
-
 const pillars = [
   {
     number: '01',
@@ -377,7 +350,12 @@ function ResearchAndDevelopment() {
   return (
     <main className="airsc-page">
       <section className="airsc-hero" id="overview">
-        <div className="airsc-hero__glow" aria-hidden="true" />
+        <div className="airsc-hero__glow" aria-hidden="true">
+          <img
+            src="/images/airschero.png"
+            alt="TechTics Club student conference participants"
+          />
+        </div>
         <div className="airsc-container airsc-hero__content">
           <p className="airsc-eyebrow">
             A TechTics Club initiative · 2026
@@ -445,7 +423,6 @@ function ResearchAndDevelopment() {
           <a href="#ecosystem">Partners</a>
           <a href="#outcomes">Student outcomes</a>
           <a href="#projects">Pilot projects</a>
-          <a href="#gallery">Gallery</a>
           <a href="#journey">The journey</a>
           <a href="#investment">Participation</a>
           <a href="#ownership">Student ownership</a>
@@ -788,51 +765,6 @@ function ResearchAndDevelopment() {
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
-        </section>
-
-        {/* NEW: Photo Gallery Section */}
-        <section
-          className="airsc-section airsc-gallery"
-          id="gallery"
-          aria-labelledby="airsc-gallery-title"
-        >
-          <div className="airsc-section-heading airsc-section-heading--split">
-            <div>
-              <p className="airsc-kicker">05 / Program in action</p>
-              <h2 id="airsc-gallery-title">
-                Inside the labs &amp; <span>community.</span>
-              </h2>
-            </div>
-            <p>
-              Snapshots from student prototyping sessions, mentorship sprints,
-              and TechTics Club research initiatives.
-            </p>
-          </div>
-
-          <div className="airsc-gallery__grid">
-            {galleryItems.map((item) => (
-              <figure className="airsc-gallery__card" key={item.id}>
-                <div className="airsc-gallery__media">
-                  {item.imageUrl ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="airsc-gallery__placeholder">
-                      <span>PHOTO {item.id}</span>
-                      <small>Add image in galleryItems</small>
-                    </div>
-                  )}
-                </div>
-                <figcaption className="airsc-gallery__caption">
-                  <h3>{item.title}</h3>
-                  <p>{item.caption}</p>
-                </figcaption>
-              </figure>
             ))}
           </div>
         </section>
