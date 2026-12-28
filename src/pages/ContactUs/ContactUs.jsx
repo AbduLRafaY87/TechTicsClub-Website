@@ -5,8 +5,9 @@ import "./ContactUs.css";
 /*  EDIT HERE                                                          */
 /* ------------------------------------------------------------------ */
 
-const ADDRESS = "Sindh Enterprise Incubation Centre, Block 15, Gulistan-e-Johar, Karachi";
-const MAPS_QUERY = encodeURIComponent(ADDRESS);
+const ADDRESS = "106 Adam Umar St, Garden East Soldier Bazaar, Karachi, 75550, Pakistan";
+const MAPS_QUERY = encodeURIComponent(`TechTics Club, ${ADDRESS}`);
+const MAPS_URL = "https://maps.app.goo.gl/oDXndDz5hDDsFkHQA";
 
 // Leave empty to open the visitor's email app (mailto) on submit.
 // Or paste a Formspree / Web3Forms / your own API URL to POST the form as JSON.
@@ -55,7 +56,7 @@ const INFO_CARDS = [
       </svg>
     ),
     body: <p>{ADDRESS}</p>,
-    link: { label: "View on map", href: `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}` },
+    link: { label: "View on map", href: MAPS_URL },
   },
   {
     key: "email",

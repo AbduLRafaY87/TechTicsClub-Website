@@ -122,8 +122,8 @@ function Footer() {
               <li>
                 <ContactIcon name="location" />
                 <span>
-                  Sindh Enterprise Incubation Centre, Block 15,
-                  Gulistan-e-Johar, Karachi
+                  106 Adam Umar St, Garden East Soldier Bazaar,
+                  Karachi, 75550, Pakistan
                 </span>
               </li>
               <li>
