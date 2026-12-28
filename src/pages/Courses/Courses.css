@@ -944,3 +944,8 @@
     transition: none !important;
   }
 }
+
+img.crs-avatar {
+  object-fit: cover;
+  border-radius: 50%;
+}

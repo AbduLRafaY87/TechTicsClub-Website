@@ -5,14 +5,14 @@ const team = [
   {
     name: 'Kamran Ali',
     role: 'Founder',
-    initials: 'KA',
-    bio: 'Kamran founded TechTics Club to make structured robotics education accessible to young innovators. He leads a community where students can learn by building, experimenting, and sharing what they discover.',
+    image: '/images/kamran.jpg',
+    bio: 'Kamran Ali, founder of TechTics Club, is passionate about fostering structured robotics education. He aims to empower young innovators and shape the future of robotics. TechTics Club and RoboFest are his brainchildren, driving forces for innovation and growth.',
   },
   {
     name: 'Asil',
     role: 'Co-Founder',
-    initials: 'A',
-    bio: 'Asil brings a drive for innovation and a belief in the potential of young people. He helps grow a culture of curiosity, creative problem-solving, and hands-on STEM learning.',
+    image: '/images/asil.jpg',
+    bio: 'Asil, visionary co-founder of TechTics Club, ignites innovation with his passion and drive. A true pioneer in robotics and STEM education, he inspires excellence and empowers the next generation of leaders.',
   },
 ]
 
@@ -43,6 +43,26 @@ const milestones = [
   },
 ]
 
+const stats = [
+  { value: '700+', label: 'Young Graduates' },
+  { value: '40+', label: 'School Collaborations' },
+  { value: '35+', label: 'Competitions participated' },
+  { value: '3', label: 'International Collaborators' },
+]
+
+const categories = [
+  ['Robotics', 'Where students design and control robots on competitive tracks, demonstrating precision and innovation.'],
+  ['Programming', 'A platform for young tech minds to showcase their coding and problem-solving abilities.'],
+  ['STEM (Now STEAM)', 'For students passionate about creating change through science, technology, engineering, arts, and mathematics-based innovations.'],
+  ['E-Gaming', 'Where aspiring gamers compete and demonstrate their competitive gaming excellence.'],
+]
+
+const partners = [
+  ['MLSC DHA Suffa', '/images/logo/DHA_Suffu.png'],
+  ['Robot Academy Berlin', '/images/logo/robot_academy.png'],
+  ["Plato's Planet", '/images/logo/platos_planet.png'],
+]
+
 function AboutUs() {
   return (
     <main className="about-page">
@@ -50,7 +70,7 @@ function AboutUs() {
         <section className="about-hero" aria-labelledby="about-title">
           <img
             className="about-hero__image"
-            src="https://images.unsplash.com/photo-1581092918056-0c4c3e3a8b6b?auto=format&fit=crop&w=2000&q=85"
+            src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=2000&q=85"
             alt=""
           />
           <div className="about-hero__content">
@@ -80,52 +100,64 @@ function AboutUs() {
               learning.
             </p>
             <p>
-              TechTics Club was first pitched as a startup at <strong>SPEC 19</strong>{' '}
-              at NED University, where the team secured first position. That
-              milestone helped shape a learning-driven community built for
+              The first time <strong>TechTics Club</strong> was pitched as a
+              startup was at <strong>SPEC 19</strong> at{' '}
+              <strong>NED University</strong> — where we proudly secured the{' '}
+              <strong>First Position</strong>. That milestone became the spark
+              that shaped TechTics into a learning-driven community built for
               young innovators.
             </p>
             <p>
-              Founded in 2019 through an early competition journey that
-              included GEARs 19 at PAF-KIET, TechTics began with eight students.
-              Today, the club brings learners together to explore robotics,
-              programming, and real-world innovation.
+              Founded in 2019 through our early competition journey (including
+              GEARs 19 at PAF-KIET), TechTics began as a small batch of just
+              eight students. Today, we’ve grown into a thriving STEM and
+              Robotics community with hundreds of learners, helping students
+              explore robotics, programming, and real-world innovation.
             </p>
           </div>
           <figure className="about-intro__visual">
             <img
-              src="https://images.unsplash.com/photo-1561144257-e32e8efc6f29?auto=format&fit=crop&w=1000&q=85"
-              alt="A small student-built robot ready for a robotics challenge"
+              src="/images/aboutus_pic.jpeg"
+              alt="TechTics at SPEC 19 - NED University"
               loading="lazy"
             />
             <figcaption>
               <span className="about-intro__visual-mark" aria-hidden="true">
                 ✳
               </span>
-              Learning by building, testing, and trying again.
+              TechTics at SPEC 19 - NED University
             </figcaption>
           </figure>
+        </section>
+
+        <section className="about-card" aria-labelledby="vision-title">
+          <div className="about-section-heading">
+            <p className="about-kicker">Where we are heading</p>
+            <h2 id="vision-title">Our Vision</h2>
+            <p>
+              To introduce a centralized robotics curriculum for students from
+              Grade 3 to Grade 12 in Pakistan, while providing them with
+              research and development opportunities. This dual approach enables
+              students to transform their innovative ideas into reality and
+              contribute meaningfully to the field of robotics.
+            </p>
+          </div>
         </section>
 
         <section className="about-card about-team" aria-labelledby="team-title">
           <div className="about-section-heading">
             <p className="about-kicker">The people behind the mission</p>
             <h2 id="team-title">TechTics Team</h2>
-            <p>
-              A shared belief in practical learning powers everything we build
-              together.
-            </p>
           </div>
           <div className="about-team__grid">
-            {team.map((member, index) => (
+            {team.map((member) => (
               <article className="about-team-card" key={member.name}>
-                <div
-                  className={`about-team-card__avatar about-team-card__avatar--${index + 1}`}
-                  aria-hidden="true"
-                >
-                  <span>{member.initials}</span>
-                  <i />
-                </div>
+                <img
+                  className="about-team-card__avatar"
+                  src={member.image}
+                  alt={member.name}
+                  loading="lazy"
+                />
                 <h3>{member.name}</h3>
                 <p className="about-team-card__role">{member.role}</p>
                 <p className="about-team-card__bio">{member.bio}</p>
@@ -157,6 +189,76 @@ function AboutUs() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="about-card about-stats" aria-label="TechTics Club in numbers">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </section>
+
+        <section className="about-card" aria-labelledby="robofest-title">
+          <div className="about-section-heading">
+            <h2 id="robofest-title">RoboFest – A Signature Event of TechTics</h2>
+            <p>
+              <strong>Since 2026</strong>, RoboFest has proudly stood as the
+              flagship event of TechTics — a dynamic competition and immersive
+              learning experience designed to empower young innovators.
+            </p>
+            <p>
+              RoboFest provides students with the opportunity to compete,
+              collaborate, and showcase their talents across four exciting
+              categories:
+            </p>
+          </div>
+          <ul className="about-categories">
+            {categories.map(([title, text]) => (
+              <li key={title}>
+                <strong>{title}:</strong> {text}
+              </li>
+            ))}
+          </ul>
+          <p className="about-categories__note">
+            RoboFest is more than just a competition — it is a celebration of
+            creativity, technology, and the limitless potential of future
+            leaders.
+          </p>
+          <img
+            className="about-event-photo"
+            src="/images/trophy.JPG"
+            alt="RoboFest Event"
+            loading="lazy"
+          />
+        </section>
+
+        <section className="about-card" aria-labelledby="partners-title">
+          <div className="about-section-heading">
+            <h2 id="partners-title">Our Partners</h2>
+          </div>
+          <div className="about-partners">
+            {partners.map(([name, logo]) => (
+              <img key={name} src={logo} alt={name} loading="lazy" />
+            ))}
+          </div>
+        </section>
+
+        <section className="about-card" aria-labelledby="join-title">
+          <div className="about-section-heading">
+            <h2 id="join-title">Join Our Community Today!</h2>
+            <p>
+              Become part of a thriving community of tech enthusiasts. Whether
+              you&apos;re a beginner or an expert, there&apos;s a place for you in
+              TechTics Club.
+            </p>
+            <p>
+              <Link className="about-button" to="/contact-us">
+                Join Now <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
         </section>
       </div>
     </main>

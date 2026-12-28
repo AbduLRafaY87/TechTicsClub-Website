@@ -1,11 +1,12 @@
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 const quickLinks = [
-  ['Recent Trends/News', 'https://techticsclub.com/recent-trends-news.php'],
-  ['About Us', 'https://techticsclub.com/about-us.php'],
-  ['RoboFest', 'https://techticsclub.com/robofest.php'],
-  ['Gallery', 'https://techticsclub.com/gallery.php'],
-  ['Contact Us', 'https://techticsclub.com/contact-us.php'],
+  ['Recent Trends/News', '/recent-trends-news'],
+  ['About Us', '/about-us'],
+  ['RoboFest', '/robofest'],
+  ['Gallery', '/gallery'],
+  ['Contact Us', '/contact-us'],
 ]
 
 function SocialIcon({ name }) {
@@ -105,7 +106,9 @@ function Footer() {
             <ul className="footer__link-list">
               {quickLinks.map(([label, url]) => (
                 <li key={label}>
-                  <a href={url}>{label}</a>
+                  <Link to={url} onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>

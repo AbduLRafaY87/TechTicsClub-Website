@@ -14,35 +14,35 @@ const PHOTO_FILTERS = ["All", "Events", "Competitions", "Workshops", "Projects",
 
 /* ratio = width / height; varies the masonry rhythm */
 const PHOTOS = [
-  { id: "p1", cat: "Competitions", title: "Robotics inspection at RoboFest", ratio: 1.5, src: u("photo-1581091226825-a6a2a5aee158") },
-  { id: "p2", cat: "Projects", title: "Precision machining for the rover frame", ratio: 0.8, src: u("photo-1518770660439-4636190af475") },
-  { id: "p3", cat: "Workshops", title: "Hands-on circuit build session", ratio: 1.3, src: u("photo-1561557944-6e7860d1a7eb") },
-  { id: "p4", cat: "Projects", title: "Debugging a custom controller board", ratio: 1.5, src: u("photo-1485827404703-89b55fcc595e") },
-  { id: "p5", cat: "Team", title: "Core team planning the next sprint", ratio: 0.75, src: u("photo-1573164713714-d95e436ab8d3") },
-  { id: "p6", cat: "Events", title: "Panel discussion on AI in education", ratio: 1.4, src: u("photo-1517048676732-d65bc937f952") },
-  { id: "p7", cat: "Workshops", title: "AI fundamentals bootcamp", ratio: 1.0, src: u("photo-1522202176988-66273c2fd55f") },
-  { id: "p8", cat: "Team", title: "Members collaborating in the lab", ratio: 1.5, src: u("photo-1531482615713-2afd69097998") },
-  { id: "p9", cat: "Events", title: "Demo day showcase", ratio: 0.8, src: u("photo-1535378917042-10a22c95931a") },
+  { id: "p1", cat: "Events", title: "RoboFest 2024 Opening Ceremony", ratio: 1.5, src: u("photo-1581092160607-ee22621dd758") },
+  { id: "p2", cat: "Competitions", title: "Sumo Bot Competition Finals", ratio: 0.8, src: u("photo-1581092335397-9583eb92d232") },
+  { id: "p3", cat: "Workshops", title: "AI in Robotics Workshop", ratio: 1.3, src: u("photo-1581091226825-a6a2a5aee158") },
+  { id: "p4", cat: "Projects", title: "Autonomous Rescue Robot Project", ratio: 1.5, src: u("photo-1581092918056-0c4c3acd3789") },
+  { id: "p5", cat: "Team", title: "TechTics Team Planning Session", ratio: 0.75, src: u("photo-1522202176988-66273c2fd55f") },
+  { id: "p6", cat: "Events", title: "Tech Talk: Future of Robotics", ratio: 1.4, src: u("photo-1573164713988-8665fc963095") },
+  { id: "p7", cat: "Competitions", title: "Drone Racing Championship", ratio: 1.0, src: u("photo-1581092335397-9583eb92d232") },
+  { id: "p8", cat: "Workshops", title: "Python for Robotics Workshop", ratio: 1.5, src: u("photo-1581092160607-ee22621dd758") },
+  { id: "p9", cat: "Projects", title: "Smart Home Automation Project", ratio: 0.8, src: u("photo-1581092335397-9583eb92d232") },
 ];
 
 const VIDEOS = [
-  { id: "v1", title: "RoboFest 2024 Highlights", date: "April 20, 2024", duration: "4:12", youtubeId: "", thumb: u("photo-1581091226825-a6a2a5aee158", 800) },
-  { id: "v2", title: "AI in Robotics Workshop", date: "March 15, 2024", duration: "18:40", youtubeId: "", thumb: u("photo-1522202176988-66273c2fd55f", 800) },
-  { id: "v3", title: "Autonomous Drone Project Demo", date: "February 28, 2024", duration: "6:05", youtubeId: "", thumb: u("photo-1518770660439-4636190af475", 800) },
-  { id: "v4", title: "National Robotics Competition Recap", date: "January 20, 2024", duration: "9:31", youtubeId: "", thumb: u("photo-1485827404703-89b55fcc595e", 800) },
-  { id: "v5", title: "Interview with a Robotics Expert", date: "December 15, 2023", duration: "22:10", youtubeId: "", thumb: u("photo-1535378917042-10a22c95931a", 800) },
-  { id: "v6", title: "Getting Started with Arduino: Tutorial", date: "November 10, 2023", duration: "14:48", youtubeId: "", thumb: u("photo-1561557944-6e7860d1a7eb", 800) },
+  { id: "v1", title: "RoboFest 2024 Highlights", date: "April 20, 2024", duration: "4:12", youtubeId: "", thumb: u("photo-1581092335397-9583eb92d232", 800) },
+  { id: "v2", title: "AI in Robotics Workshop", date: "March 15, 2024", duration: "18:40", youtubeId: "", thumb: u("photo-1581092160607-ee22621dd758", 800) },
+  { id: "v3", title: "Autonomous Drone Project Demo", date: "February 28, 2024", duration: "6:05", youtubeId: "", thumb: u("photo-1581092335397-9583eb92d232", 800) },
+  { id: "v4", title: "National Robotics Competition Recap", date: "January 20, 2024", duration: "9:31", youtubeId: "", thumb: u("photo-1581092918056-0c4c3acd3789", 800) },
+  { id: "v5", title: "Interview with Robotics Expert", date: "December 15, 2023", duration: "22:10", youtubeId: "", thumb: u("photo-1581092335397-9583eb92d232", 800) },
+  { id: "v6", title: "Getting Started with Arduino: Tutorial", date: "November 10, 2023", duration: "14:48", youtubeId: "", thumb: u("photo-1581092160607-ee22621dd758", 800) },
 ];
 
 const INSTA = [
-  { id: "i1", likes: 248, src: u("photo-1518770660439-4636190af475", 600) },
-  { id: "i2", likes: 312, src: u("photo-1581091226825-a6a2a5aee158", 600) },
-  { id: "i3", likes: 189, src: u("photo-1485827404703-89b55fcc595e", 600) },
-  { id: "i4", likes: 276, src: u("photo-1531482615713-2afd69097998", 600) },
-  { id: "i5", likes: 421, src: u("photo-1535378917042-10a22c95931a", 600) },
-  { id: "i6", likes: 164, src: u("photo-1561557944-6e7860d1a7eb", 600) },
-  { id: "i7", likes: 205, src: u("photo-1522202176988-66273c2fd55f", 600) },
-  { id: "i8", likes: 338, src: u("photo-1573164713714-d95e436ab8d3", 600) },
+  { id: "i1", likes: 245, src: u("photo-1581092335397-9583eb92d232", 600) },
+  { id: "i2", likes: 189, src: u("photo-1581092160607-ee22621dd758", 600) },
+  { id: "i3", likes: 312, src: u("photo-1581092918056-0c4c3acd3789", 600) },
+  { id: "i4", likes: 278, src: u("photo-1522202176988-66273c2fd55f", 600) },
+  { id: "i5", likes: 156, src: u("photo-1573164713988-8665fc963095", 600) },
+  { id: "i6", likes: 203, src: u("photo-1581092335397-9583eb92d232", 600) },
+  { id: "i7", likes: 167, src: u("photo-1581092160607-ee22621dd758", 600) },
+  { id: "i8", likes: 289, src: u("photo-1581092918056-0c4c3acd3789", 600) },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -242,8 +242,8 @@ export default function Gallery() {
         <div className="gal-container gal-hero__inner">
           <h1>Our Gallery</h1>
           <p>
-            Photos and videos from TechTics Club events, projects, competitions
-            and the people who make them happen.
+            Explore our collection of photos and videos showcasing TechTics Club events, projects,
+            competitions, and achievements.
           </p>
           <dl className="gal-stats">
             <div>
@@ -349,7 +349,7 @@ export default function Gallery() {
         {/* ---------------------------- INSTAGRAM --------------------------- */}
         <section className="gal-section" aria-labelledby="gal-insta">
           <header className="gal-head">
-            <h2 id="gal-insta">Instagram feed</h2>
+            <h2 id="gal-insta">Instagram Feed</h2>
             <p>Behind-the-scenes moments from our latest posts.</p>
           </header>
 
@@ -370,6 +370,21 @@ export default function Gallery() {
             <a className="gal-btn" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               {I.insta}
               Follow us on Instagram
+            </a>
+          </div>
+        </section>
+
+        <section className="gal-section" aria-labelledby="gal-share">
+          <header className="gal-head">
+            <h2 id="gal-share">Share Your Photos With Us</h2>
+            <p>
+              Have photos or videos from our events or projects? Submit them to be featured in our
+              gallery!
+            </p>
+          </header>
+          <div className="gal-insta__cta">
+            <a className="gal-btn" href="mailto:info@techticsclub.com?subject=Photos%20for%20the%20gallery">
+              Submit Your Photos
             </a>
           </div>
         </section>

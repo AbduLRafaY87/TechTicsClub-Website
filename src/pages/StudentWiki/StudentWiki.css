@@ -1037,3 +1037,21 @@
     transition: none !important;
   }
 }
+
+img.wik-avatar {
+  object-fit: cover;
+}
+
+/* Student projects */
+.wik-projects__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.wik-project { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #fff; border: 1px solid #e6e3f5; border-radius: 16px; }
+.wik-project img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.wik-project h3, .wik-project p { margin: 0; }
+.wik-project ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.wik-project li { padding: 3px 10px; background: #f1eefe; border-radius: 999px; font-size: 0.8rem; }
+.wik-project__btn { margin-top: auto; padding: 10px 16px; border: 0; border-radius: 999px; background: #6c4cf1; color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+.wik-project__btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.wik-project__ph { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 2px dashed #c9c2ee; border-radius: 10px; background: #f6f4ff; color: #6b6794; font-size: 0.85rem; }
+@media (max-width: 960px) { .wik-projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wik-projects__grid { grid-template-columns: minmax(0, 1fr); } }
+.wik-contribute { grid-template-columns: minmax(0, 1fr); }

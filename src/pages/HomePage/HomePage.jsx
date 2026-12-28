@@ -46,52 +46,54 @@ const featuredPrograms = [
     action: 'Explore AIRSC',
   },
   {
-    year: 'Student robotics',
-    title: 'RoboFest',
-    subtitle: 'Think it. Build it. Put it to the test.',
-    description:
-      'A celebration of student engineering, creative problem-solving, and the exciting world of robotics.',
-    image:
-      'https://images.unsplash.com/photo-1561144257-e32e8efc6f29?auto=format&fit=crop&w=1800&q=85',
-    alt: 'A small robot built for a student robotics project',
+    year: 'Competition · 2026',
+    title: 'ProBattleXTechTics 2026',
+    subtitle: 'Fight to Win',
+    description: '',
+    image: '/images/featured_programs/ibaprobattle.png',
+    alt: 'IBAProbattleXTechTics',
+    path: '/contact-us',
+    action: 'Ask about it',
+  },
+  {
+    year: 'Collaboration',
+    title: 'RoboVista',
+    subtitle: 'A Joint collaboration between TAFS and TechTics Club',
+    description: '',
+    image: '/images/featured_programs/RoboVistaXTechtics.png',
+    alt: 'RoboVista by TAFS and TechTics Club',
+    path: '/about-us',
+    action: 'About TechTics Club',
+  },
+  {
+    year: 'Boot camp · 2026',
+    title: 'Python Virtual Boot Camp Lumbumbashi 2026',
+    subtitle: 'Hosted by AKEB',
+    description: 'Beginning the year 2026 with Python Virtual bootcamp for Lumbumbashi Students hosted by AKEB',
+    image: '/images/featured_programs/pythonBatch2.jpeg',
+    alt: 'Python Virtual Boot Camp Lumbumbashi',
+    path: '/courses',
+    action: 'View courses',
+  },
+  {
+    year: 'Boot camp · 2025',
+    title: 'Python Virtual Boot Camp Kinshasa',
+    subtitle: 'Hosted by AKEB',
+    description: 'Ended the year 2025 with Python Virtual bootcamp for Kinshasa Students hosted by AKEB',
+    image: '/images/featured_programs/kinshasa_batch1.png',
+    alt: 'Python Virtual Boot Camp Kinshasa',
+    path: '/courses',
+    action: 'View courses',
+  },
+  {
+    year: 'Student robotics · 2025',
+    title: 'RoboFest 2025 Winners',
+    subtitle: 'Meet the winners of RoboFest 2025',
+    description: '',
+    image: '/images/featured_programs/robofestWinners.png',
+    alt: 'RoboFest 2025 winners',
     path: '/robofest',
     action: 'Discover RoboFest',
-  },
-  {
-    year: 'Learning · Ongoing',
-    title: 'EduVision',
-    subtitle: 'Learning paths for the next generation',
-    description:
-      'Explore courses and resources designed to make technology approachable, practical, and fun to learn.',
-    image:
-      'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1800&q=85',
-    alt: 'Students learning together in a classroom',
-    path: '/courses',
-    action: 'Explore EduVision',
-  },
-  {
-    year: 'Community · Ongoing',
-    title: 'TechTics Club',
-    subtitle: 'A community of curious makers',
-    description:
-      'Meet like-minded students, learn from mentors, and find a welcoming place to start building.',
-    image:
-      'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1800&q=85',
-    alt: 'Students sharing ideas in a group',
-    path: '/about-us',
-    action: 'Meet the community',
-  },
-  {
-    year: 'Hands-on learning',
-    title: 'Tech Workshops',
-    subtitle: 'Skills you can put to work',
-    description:
-      'Explore programming, creative technology, and practical tools through guided, hands-on sessions.',
-    image:
-      'https://images.unsplash.com/photo-1581092918056-0c4c3e3a8b6b?auto=format&fit=crop&w=1800&q=85',
-    alt: 'A student learning with hands-on technology tools',
-    path: '/courses',
-    action: 'View learning programs',
   },
 ]
 
@@ -121,6 +123,32 @@ const offers = [
 
 const events = [
   {
+    date: 'TBD · September 2026',
+    type: 'Robotics',
+    title: 'RoboFest 2026',
+    description: 'RoboFest 2026 brings first time in Pakistan. Swarm Robotics - Bridging Gaps, Empowering Equality',
+    image: '/images/upcoming_events/Robofest_26_sept.png',
+    alt: 'RoboFest 2026 poster',
+    url: 'https://robofest.pk',
+  },
+  {
+    date: 'TBD · Whole Year',
+    type: 'Internship',
+    title: 'Internship',
+    description: 'Get an internship opportunity and support TechTics Club',
+    image: '/images/upcoming_events/internships.png',
+    alt: 'TechTics Club internship',
+  },
+  {
+    date: '27 - 28 September 2025',
+    type: 'Robotics',
+    title: 'Robofest 2025',
+    description: 'RoboFest 2025 finally came to an end, gathering 1500+ participants at BCP Pechs Campus.',
+    image: '/images/upcoming_events/Robofest2025_end.png',
+    alt: 'RoboFest 2025',
+    url: 'https://robofest.pk',
+  },
+  {
     date: 'Date to be announced',
     type: 'Research conference',
     title: 'AIRSC 2026',
@@ -130,62 +158,36 @@ const events = [
       'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
     alt: 'Students collaborating around a laptop',
   },
-  {
-    date: 'Date to be announced',
-    type: 'Robotics',
-    title: 'RoboFest',
-    description:
-      'Bring your curiosity, meet fellow makers, and celebrate creative engineering and robotics.',
-    image:
-      'https://images.unsplash.com/photo-1561144257-e32e8efc6f29?auto=format&fit=crop&w=1000&q=80',
-    alt: 'A robotics project on a workbench',
-  },
-  {
-    date: 'Date to be announced',
-    type: 'Workshop',
-    title: 'AI & Robotics Open Lab',
-    description:
-      'Get hands-on with emerging technologies and see how a big idea can become a first prototype.',
-    image:
-      'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
-    alt: 'A student working on a hands-on technology project',
-  },
-]
-
-const partnerGroups = [
-  'Schools',
-  'Mentors',
-  'Industry',
-  'Community',
 ]
 
 const testimonials = [
   {
-    quote:
-      'I discovered that technology is not just something to use. It is something I can understand, shape, and build with.',
-    name: 'Student participant',
-    role: 'AIRSC · sample testimonial',
-    image:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&q=80',
-    alt: 'Sample portrait for testimonial design',
+    quote: 'The Robotics Club stands head and shoulders above the rest. Their commitment to excellence, outstanding instructors, top-notch resources, and sense of community make this club an absolute gem. I am immensely grateful for the opportunities it has provided me, and I wholeheartedly recommend it to anyone passionate about robotics and programming. Joining this club has been a game-changer for me, and I am excited to see how it continues to shape the future of aspiring technologists and innovators',
+    name: 'Amna Mustafa',
+    role: 'Student Ambassador RoboFest 2023',
+    image: '/images/amna.jpg',
+    alt: 'Amna Mustafa',
   },
   {
-    quote:
-      'The best part is getting to try new ideas, learn from mistakes, and share the process with people who are just as curious.',
-    name: 'Workshop attendee',
-    role: 'Technical workshops · sample testimonial',
-    image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=180&q=80',
-    alt: 'Sample portrait for testimonial design',
+    quote: 'TechTics Club organized first time ROBOFest (Robots Competition and Coding) in karachi. And I\'m lucky to participate as a volunteer on this big event in karachi. I wish this event held again and again for our childrens. Thank you Kamran and Asil for organized this special event for our cute childrens.',
+    name: 'Mudassir Ali Syed',
+    role: 'RoboFest 2026 Volunteer',
+    image: '/images/mudassir.jpg',
+    alt: 'Mudassir Ali Syed',
   },
   {
-    quote:
-      'Being part of a community that encourages questions makes it easier to take the first step and keep learning.',
-    name: 'Community member',
-    role: 'TechTics Club · sample testimonial',
-    image:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=180&q=80',
-    alt: 'Sample portrait for testimonial design',
+    quote: 'ROBOFEST\'22 showcased an impressive array of talent and innovation from participating teams. The event brought together aspiring students and robotics enthusiasts who demonstrated their technical prowess through various challenges and tasks.',
+    name: 'Navira Nasir',
+    role: 'RoboFest 2026 Volunteer',
+    image: '/images/navira.jpg',
+    alt: 'Navira Nasir',
+  },
+  {
+    quote: 'The atmosphere was charged with excitement and creativity as we joined numerous talented students from different schools to showcase our robotic prowess. While I was eager to encourage my team to clinch the top spot, fate had other plans. Although we landed in the third position, I couldn\'t have been prouder of our collective effort and determination. Together, we poured our hearts and minds into the competition, pushing our robots to their limits and showcasing the culmination of months of hard work and ingenuity. Celebrating the achievements of fellow competitors, witnessing incredible robots in action, and learning from other participants were some of the highlights that made the event truly exceptional.',
+    name: 'Saif Ayaz',
+    role: 'RoboFest 2026 Ambassador',
+    image: '/images/saif.png',
+    alt: 'Saif Ayaz',
   },
 ]
 
@@ -325,7 +327,7 @@ function HomePage() {
             <div>
               <p className="home-kicker">Make something meaningful</p>
               <h2 id="home-featured-title">
-                Programs that turn <span>curiosity into action.</span>
+                Featured <span>Programs</span>
               </h2>
             </div>
             <div
@@ -385,9 +387,11 @@ function HomePage() {
                     <p className="home-program-slide__subtitle">
                       {program.subtitle}
                     </p>
-                    <p className="home-program-slide__description">
-                      {program.description}
-                    </p>
+                    {program.description && (
+                      <p className="home-program-slide__description">
+                        {program.description}
+                      </p>
+                    )}
                     <Link to={program.path}>
                       {program.action} <span aria-hidden="true">↗</span>
                     </Link>
@@ -414,7 +418,7 @@ function HomePage() {
           <div className="home-section-heading">
             <p className="home-kicker">What we offer</p>
             <h2 id="home-offers-title">
-              A space to <span>learn, compete, and connect.</span>
+              Learn, compete, <span>and connect.</span>
             </h2>
             <p>
               We bring together the skills, experiences, and people that help
@@ -454,12 +458,9 @@ function HomePage() {
             <div>
               <p className="home-kicker">Save your curiosity a seat</p>
               <h2 id="home-events-title">
-                Upcoming <span>events.</span>
+                Upcoming <span>Events</span>
               </h2>
             </div>
-            <p className="home-events__note">
-              Dates and registration details will be announced soon.
-            </p>
           </div>
           <div className="home-events__grid">
             {events.map((event) => (
@@ -481,9 +482,20 @@ function HomePage() {
                   <p className="home-event-card__description">
                     {event.description}
                   </p>
-                  <Link className="home-event-card__register" to="/contact-us">
-                    Register interest <span aria-hidden="true">↗</span>
-                  </Link>
+                  {event.url ? (
+                    <a
+                      className="home-event-card__register"
+                      href={event.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Register Now <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <Link className="home-event-card__register" to="/contact-us">
+                      Register Now <span aria-hidden="true">↗</span>
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
@@ -499,27 +511,20 @@ function HomePage() {
           <div className="home-section-heading home-section-heading--center">
             <p className="home-kicker">Stories from our community</p>
             <h2 id="home-testimonials-title">
-              Growing together, <span>one idea at a time.</span>
+              What Our <span>Members Say</span>
             </h2>
-            <p>
-              Every builder starts somewhere. Here are sample testimonial
-              cards ready to be replaced with approved community stories.
-            </p>
           </div>
           <div className="home-testimonials__grid">
             {testimonials.map((testimonial) => (
               <article
                 className="home-testimonial-card"
-                key={testimonial.role}
+                key={testimonial.name}
               >
                 <span
                   className="home-testimonial-card__quote-mark"
                   aria-hidden="true"
                 >
                   “
-                </span>
-                <span className="home-testimonial-card__sample">
-                  Sample quote
                 </span>
                 <blockquote>{testimonial.quote}</blockquote>
                 <div className="home-testimonial-card__author">
@@ -547,28 +552,27 @@ function HomePage() {
           <div className="home-section-heading home-section-heading--center">
             <p className="home-kicker">Better, together</p>
             <h2 id="home-partners-title">
-              A community built <span>with partners.</span>
+              Our <span>Partners</span>
             </h2>
             <p>
               We work alongside the people who make hands-on learning possible.
-              Partner directory coming soon.
             </p>
           </div>
           <div className="home-partners__grid">
             <img
-              alt="Partner1"
+              alt="DHA Suffa"
               loading="lazy"
-              src="/partners/partner1.png"
+              src="/images/logo/DHA_Suffu.png"
             />
             <img
-              alt="Partner1"
+              alt="Plato's Planet"
               loading="lazy"
-              src="/partners/partner2.png"
+              src="/images/logo/platos_planet.png"
             />
             <img
-              alt="Partner1"
+              alt="Robot Academy"
               loading="lazy"
-              src="/partners/partner3.png"
+              src="/images/logo/robot_academy.png"
             />
           </div>
         </div>
@@ -583,11 +587,11 @@ function HomePage() {
           <div className="home-newsletter__copy">
             <p className="home-kicker">A little inspiration in your inbox</p>
             <h2 id="home-newsletter-title">
-              Stay in the <span>loop.</span>
+              Subscribe to Our <span>Newsletter</span>
             </h2>
             <p>
-              Get updates about programs, events, and opportunities from
-              TechTics Club.
+              Stay updated with the latest events, workshops, and opportunities
+              at TechticsClub.
             </p>
           </div>
           <form

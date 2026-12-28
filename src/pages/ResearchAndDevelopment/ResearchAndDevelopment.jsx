@@ -1,218 +1,18 @@
-import { useState } from 'react'
 import './ResearchAndDevelopment.css'
+import LiveResearch from "./LiveResearch"
+import { Link } from 'react-router-dom'
+import { pilotProjects } from '../../data/projects'
 
 // TODO: Replace these placeholder URLs and image paths with your actual assets
 const AIRSC_FORM_URL = 'https://forms.gle/your-airsc-registration-form'
-const STUDENT_WIKI_URL = 'https://wiki.techticsclub.com' // Student project upload & archive wiki
+const STUDENT_WIKI_URL = '/student-wiki' // Student project upload & archive wiki
 const COORDINATOR_PHOTO_URL = '/images/miss.jfif'
-
-// ---------------------------------------------------------------------------
-// AIRSC 2026 PILOT PROJECTS
-// Edit this list to add or update a team. Every field except name, icon,
-// color, school, status and description is optional: empty fields are hidden.
-//  - problem:  one or two sentences on the real-world problem (from proposal)
-//  - tech:     short chips, e.g. 'Arduino Uno', 'RFID', 'Computer vision'
-//  - results:  short chips for measured outcomes, e.g. '92% accuracy'
-//  - status:   'demo' (Demo-ready) or 'proto' (Prototype)
-//  - images:   save files in /public/images/airsc/ then set the path, e.g.
-//              prototypeImage: '/images/airsc/drytechai-prototype.jpg'
-//              teamImage:      '/images/airsc/drytechai-team.jpg'
-//              (leave '' and a neat placeholder is shown instead)
-//  - teamName: optional, e.g. 'Team AI Creators'
-//  - demoUrl (hosted app), paperUrl (research paper PDF), driveUrl (files)
-// ---------------------------------------------------------------------------
-const pilotProjects = [
-  {
-    id: 'sehattrackai',
-    name: 'Sehat Track AI',
-    icon: '📏',
-    color: '#2ec4b6',
-    school: 'IISAR Foundation Higher Secondary School',
-    problem: '',
-    description:
-      'Tracks growing kids’ health records, supports health workers, and gives full analysis and tips for weak or malnourished children.',
-    tech: ['Health records', 'Growth tracking', 'AI analysis'],
-    results: [],
-    members: ['Maryam Nasir', 'Uzair Ahmed', 'Abeeha Ghouri'],
-    status: 'demo',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'drytechai',
-    name: 'DryTech AI',
-    icon: '🌬️',
-    color: '#ff9f1c',
-    school: 'IISAR Foundation Higher Secondary School',
-    problem: '',
-    description:
-      'A low-cost, AI-based smart dehydrator that keeps drying hygienic and controlled in any weather. Built for home-based small entrepreneurs.',
-    tech: ['Smart dehydrator', 'AI control', 'Low-cost'],
-    results: [],
-    members: ['Hunain', 'Jasim', 'Ibrahim'],
-    status: 'demo',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'foodiqai',
-    name: 'FoodIQ AI',
-    icon: '🥗',
-    color: '#8ac926',
-    school: 'IISAR Foundation Higher Secondary School',
-    problem: '',
-    description:
-      'A smart food monitoring system that watches your fridge, pantry and ready-to-eat food, tracks eating patterns, suggests healthy hassle-free recipes and sends alerts.',
-    tech: ['Spoilage sensors', 'Keypad + LCD', 'Recipe suggestions', 'Alerts'],
-    results: [],
-    teamName: 'Team AI Creators',
-    members: ['M. Ahmed', 'M. Affan', 'M. Taqi'],
-    status: 'demo',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'ecoguardai',
-    name: 'EcoGuard AI',
-    icon: '🦟',
-    color: '#3a86ff',
-    school: 'IISAR Foundation Higher Secondary School',
-    problem: '',
-    description:
-      'An AI-based dengue and malaria prevention and care system. It detects mosquitoes and stagnant water, sends alerts, and shows nearby hospitals and pharmacies.',
-    tech: ['Mosquito detection', 'Stagnant water', 'Alerts', 'Hospital finder'],
-    results: [],
-    members: ['Noorah', 'Shifa', 'Ayesha'],
-    status: 'demo',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'sentinelai',
-    name: 'Sentinel AI',
-    icon: '📦',
-    color: '#ff4d6d',
-    school: 'IISAR Foundation Higher Secondary School',
-    problem: '',
-    description:
-      'A smart belongings reminder box. An AI camera detects and tags newly bought items, while an RFID sensor and limit switch track them and remind you about misplaced things.',
-    tech: ['AI camera', 'RFID', 'Limit switch', 'Reminders'],
-    results: [],
-    members: ['Syed Shafay Bin Danish', 'S.M. Ebad Haider', 'S. Amna Batool'],
-    status: 'demo',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'carevault',
-    name: 'Smart Lock Medicine Reminder Box',
-    icon: '💊',
-    color: '#9b5de5',
-    school: 'Endeavours Academy',
-    problem: '',
-    description:
-      'A smart-lock medicine box that keeps medicines secured and reminds users when it is time to take them, working together with the CareVault app.',
-    tech: ['Arduino Uno', 'Keypad', 'LCD', 'Buzzer', 'Solenoid lock', 'CareVault app'],
-    results: [],
-    members: [],
-    status: 'proto',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'smart-spice-rotator',
-    name: 'Smart Spice Rotator',
-    icon: '\u{1f336}\ufe0f',
-    color: '#e76f51',
-    school: '',
-    problem: '',
-    description: 'A smart rotator designed to help organize and access spices.',
-    tech: [],
-    results: [],
-    members: ['M. Wassey'],
-    status: '',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'autonomous-waste-segregating-robotic-arm',
-    name: 'Autonomous Waste Segregating Robotic Arm',
-    icon: '\u{1f916}',
-    color: '#2a9d8f',
-    school: '',
-    problem: '',
-    description: 'An autonomous robotic arm designed to separate waste into categories.',
-    tech: [],
-    results: [],
-    members: ['S.M. Zayan Sheraz', 'S.M. Muneeb Sheraz'],
-    status: '',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-  {
-    id: 'smart-anxiety-diffuser',
-    name: 'Smart Anxiety Diffuser',
-    icon: '\u{1f33f}',
-    color: '#8e7dbe',
-    school: '',
-    problem: '',
-    description: 'A smart diffuser designed to support a calming environment.',
-    tech: [],
-    results: [],
-    members: ['Wali Muhammed', 'S.M. Hunain Alam'],
-    status: '',
-    prototypeImage: '',
-    teamImage: '',
-    demoUrl: '',
-    driveUrl: '',
-    paperUrl: '',
-  },
-]
-
-const projectFilters = [
-  { key: 'all', label: 'All' },
-  { key: 'demo', label: 'Demo-ready' },
-  { key: 'proto', label: 'Prototype' },
-]
 
 const pilotStats = [
   { value: pilotProjects.length, label: 'teams' },
   { value: new Set(pilotProjects.map((p) => p.school).filter(Boolean)).size, label: 'schools' },
   { value: pilotProjects.filter((p) => p.status === 'demo').length, label: 'demo-ready' },
 ]
-
-const getInitials = (name) =>
-  name
-    .replace(/\./g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join('')
 
 const pillars = [
   {
@@ -327,26 +127,7 @@ const deliverables = [
   },
 ]
 
-function ProjectImage({ src, alt, className, fallback }) {
-  const [failedSrc, setFailedSrc] = useState('')
-  if (!src || failedSrc === src) return fallback
-  return (
-    <img
-      className={className}
-      src={src}
-      alt={alt}
-      loading="lazy"
-      onError={() => setFailedSrc(src)}
-    />
-  )
-}
-
 function ResearchAndDevelopment() {
-  const [projectFilter, setProjectFilter] = useState('all')
-  const visibleProjects = pilotProjects.filter(
-    (project) => projectFilter === 'all' || project.status === projectFilter,
-  )
-
   return (
     <main className="airsc-page">
       <section className="airsc-hero" id="overview">
@@ -629,144 +410,26 @@ function ResearchAndDevelopment() {
             </div>
           </div>
 
-          <div
-            className="airsc-projects__filters"
-            role="group"
-            aria-label="Filter teams by stage"
-          >
-            {projectFilters.map((filter) => (
-              <button
-                key={filter.key}
-                type="button"
-                aria-pressed={projectFilter === filter.key}
-                onClick={() => setProjectFilter(filter.key)}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
-
           <div className="airsc-projects__grid">
-            {visibleProjects.map((project) => (
+            {pilotProjects.slice(0, 3).map((project) => (
               <article
                 className="airsc-project"
                 key={project.id}
                 style={{ '--project-color': project.color }}
               >
-                <div className="airsc-project__header">
-                  <ProjectImage
-                    className="airsc-project__photo"
-                    src={project.prototypeImage}
-                    alt={`${project.name} prototype`}
-                    fallback={
-                      <div className="airsc-project__placeholder">
-                        <span className="airsc-project__icon" aria-hidden="true">
-                          {project.icon}
-                        </span>
-                        <small>Prototype photo coming soon</small>
-                      </div>
-                    }
-                  />
-                  <span className="airsc-project__number">
-                    {String(pilotProjects.indexOf(project) + 1).padStart(2, '0')}
-                  </span>
-                  {project.status && (
-                    <span
-                      className={`airsc-project__status airsc-project__status--${project.status}`}
-                    >
-                      {project.status === 'demo' ? 'Demo-ready' : 'Prototype'}
-                    </span>
-                  )}
-                </div>
-
                 <div className="airsc-project__body">
-                  {project.school && <p className="airsc-project__school">{project.school}</p>}
+                  <p className="airsc-project__school">{project.school}</p>
                   <h3>{project.name}</h3>
-
-                  {project.problem && (
-                    <div className="airsc-project__block">
-                      <span>The problem</span>
-                      <p>{project.problem}</p>
-                    </div>
-                  )}
-                  <div className="airsc-project__block">
-                    <span>{project.problem ? 'The solution' : 'What it does'}</span>
-                    <p>{project.description}</p>
-                  </div>
-
-                  {project.tech.length > 0 && (
-                    <ul className="airsc-project__chips" aria-label="Key features">
-                      {project.tech.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {project.results && project.results.length > 0 && (
-                    <ul
-                      className="airsc-project__chips airsc-project__chips--results"
-                      aria-label="Results"
-                    >
-                      {project.results.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {(project.demoUrl || project.paperUrl || project.driveUrl) && (
-                    <div className="airsc-project__links">
-                      {project.demoUrl && (
-                        <a href={project.demoUrl} target="_blank" rel="noreferrer">
-                          Live demo ↗
-                        </a>
-                      )}
-                      {project.paperUrl && (
-                        <a href={project.paperUrl} target="_blank" rel="noreferrer">
-                          Research paper ↗
-                        </a>
-                      )}
-                      {project.driveUrl && (
-                        <a href={project.driveUrl} target="_blank" rel="noreferrer">
-                          View project files on Drive ↗
-                        </a>
-                      )}
-                    </div>
-                  )}
-
-                  <div className="airsc-project__team">
-                    <ProjectImage
-                      className="airsc-project__teamphoto"
-                      src={project.teamImage}
-                      alt={`${project.name} team`}
-                      fallback={
-                        <span
-                          className="airsc-project__teamphoto airsc-project__teamphoto--empty"
-                          title="Team photo coming soon"
-                        >
-                          <span aria-hidden="true">👥</span>
-                        </span>
-                      }
-                    />
-                    <div className="airsc-project__teaminfo">
-                      <p>
-                        <span>{project.teamName || 'Team'}</span>
-                        {project.members.length > 0
-                          ? project.members.join(', ')
-                          : 'Members to be added'}
-                      </p>
-                      {project.members.length > 0 && (
-                        <ul className="airsc-project__avatars" aria-hidden="true">
-                          {project.members.map((member) => (
-                            <li key={member}>{getInitials(member)}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </div>
+                  <p>{project.description}</p>
                 </div>
               </article>
             ))}
           </div>
+          <p className="airsc-outcomes__note">
+            <Link className="airsc-button airsc-button--navy" to="/student-wiki#projects">
+              View more projects in the Student Wiki
+            </Link>
+          </p>
         </section>
 
         <section
@@ -957,6 +620,8 @@ function ResearchAndDevelopment() {
             </article>
           </div>
         </section>
+
+        <LiveResearch />
 
         <section className="airsc-contact" aria-labelledby="airsc-contact-title">
           <div>

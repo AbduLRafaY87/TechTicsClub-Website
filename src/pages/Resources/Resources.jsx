@@ -9,23 +9,23 @@ const u = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 const CATEGORIES = [
-  { id: "ebooks", icon: "book", title: "E-Books & Publications", desc: "Our extensive library of e-books, research papers and publications covering a wide range of technical subjects.", cta: "Browse library", hue: "#1d6bff", target: "library" },
-  { id: "video", icon: "video", title: "Video Tutorials", desc: "Step-by-step video tutorials by industry experts that make complex technical concepts easy to follow.", cta: "Watch videos", hue: "#e4572e" },
-  { id: "code", icon: "code", title: "Code Repositories", desc: "Code samples, projects and templates to jumpstart your next development project.", cta: "View repositories", hue: "#6c4cf1" },
-  { id: "docs", icon: "doc", title: "Documentation", desc: "Comprehensive documentation for the technologies, frameworks and tools used in our courses.", cta: "Read docs", hue: "#0b7fab" },
-  { id: "exercises", icon: "puzzle", title: "Interactive Exercises", desc: "Practice with hands-on exercises and challenges designed to reinforce what you learn.", cta: "Try exercises", hue: "#0e9f7e" },
-  { id: "webinars", icon: "people", title: "Webinars & Workshops", desc: "Join live and recorded webinars and workshops run by industry professionals and educators.", cta: "View schedule", hue: "#d99a06" },
+  { id: "ebooks", icon: "book", title: "E-Books & Publications", desc: "Access our extensive library of e-books, research papers, and publications covering various technical subjects.", cta: "Browse library", hue: "#1d6bff", target: "library" },
+  { id: "video", icon: "video", title: "Video Tutorials", desc: "Watch step-by-step video tutorials created by industry experts to master complex technical concepts.", cta: "Watch videos", hue: "#e4572e" },
+  { id: "code", icon: "code", title: "Code Repositories", desc: "Explore our collection of code samples, projects, and templates to jumpstart your development work.", cta: "View repositories", hue: "#6c4cf1" },
+  { id: "docs", icon: "doc", title: "Documentation", desc: "Comprehensive documentation for various technologies, frameworks, and tools used in our courses.", cta: "Read docs", hue: "#0b7fab" },
+  { id: "exercises", icon: "puzzle", title: "Interactive Exercises", desc: "Practice your skills with hands-on interactive exercises and challenges designed to reinforce learning.", cta: "Try exercises", hue: "#0e9f7e" },
+  { id: "webinars", icon: "people", title: "Webinars & Workshops", desc: "Join live and recorded webinars and workshops conducted by industry professionals and educators.", cta: "View schedule", hue: "#d99a06" },
 ];
 
 const TOPICS = ["All", "Programming", "Robotics", "AI", "IoT", "Electronics", "3D Design"];
 
 const BOOKS = [
-  { id: "b1", topic: "Programming", title: "Programming Fundamentals: A Comprehensive Guide", desc: "A complete guide to programming concepts, algorithms, and data structures for beginners and intermediate learners.", author: "Dr. Michael Chen", year: 2023, pages: 320, image: u("photo-1461749280684-dccba630e2f6") },
-  { id: "b2", topic: "Robotics", title: "Robotics Engineering: Principles and Applications", desc: "Explore the principles of robotics engineering and their real-world applications in various industries.", author: "Prof. Sarah Johnson", year: 2026, pages: 410, image: u("photo-1485827404703-89b55fcc595e") },
-  { id: "b3", topic: "AI", title: "AI and Machine Learning: From Theory to Practice", desc: "A comprehensive guide to artificial intelligence and machine learning concepts, algorithms, and implementations.", author: "Dr. Emily Rodriguez", year: 2023, pages: 380, image: u("photo-1677442136019-21780ecad995") },
-  { id: "b4", topic: "IoT", title: "IoT Systems: Design and Implementation", desc: "Learn how to design and implement Internet of Things systems for various applications and industries.", author: "Prof. David Kim", year: 2026, pages: 290, image: u("photo-1518770660439-4636190af475") },
-  { id: "b5", topic: "Electronics", title: "Electronics Design: From Concept to PCB", desc: "A step-by-step guide to electronics design, circuit analysis, and PCB layout for engineers and hobbyists.", author: "Dr. Robert Lee", year: 2021, pages: 350, image: u("photo-1553406830-ef2513450d76") },
-  { id: "b6", topic: "3D Design", title: "3D Modeling and Printing: A Practical Guide", desc: "Learn the fundamentals of 3D modeling, design principles, and 3D printing techniques for various applications.", author: "Prof. Jennifer Martinez", year: 2023, pages: 270, image: u("photo-1581092160562-40aa08e78837") },
+  { id: "b1", topic: "Programming", title: "Programming Fundamentals: A Comprehensive Guide", desc: "A complete guide to programming concepts, algorithms, and data structures for beginners and intermediate learners.", author: "Dr. Michael Chen", year: 2023, pages: 320, image: u("photo-1517694712202-14dd9538aa97") },
+  { id: "b2", topic: "Robotics", title: "Robotics Engineering: Principles and Applications", desc: "Explore the principles of robotics engineering and their real-world applications in various industries.", author: "Prof. Sarah Johnson", year: 2026, pages: 410, image: u("photo-1581092921461-39b9d08a9b21") },
+  { id: "b3", topic: "AI", title: "AI and Machine Learning: From Theory to Practice", desc: "A comprehensive guide to artificial intelligence and machine learning concepts, algorithms, and implementations.", author: "Dr. Emily Rodriguez", year: 2023, pages: 380, image: u("photo-1620712943543-bcc4688e7485") },
+  { id: "b4", topic: "IoT", title: "IoT Systems: Design and Implementation", desc: "Learn how to design and implement Internet of Things systems for various applications and industries.", author: "Prof. David Kim", year: 2026, pages: 290, image: u("photo-1563770660941-10a63607692e") },
+  { id: "b5", topic: "Electronics", title: "Electronics Design: From Concept to PCB", desc: "A step-by-step guide to electronics design, circuit analysis, and PCB layout for engineers and hobbyists.", author: "Dr. Robert Lee", year: 2021, pages: 350, image: u("photo-1580894732930-0babd100d356") },
+  { id: "b6", topic: "3D Design", title: "3D Modeling and Printing: A Practical Guide", desc: "Learn the fundamentals of 3D modeling, design principles, and 3D printing techniques for various applications.", author: "Prof. Jennifer Martinez", year: 2023, pages: 270, image: u("photo-1581093588401-fbb62a02f120") },
 ];
 
 /* The last four are my guesses – the screenshot hid that row. */
@@ -34,16 +34,16 @@ const TOOLS = [
   { id: "t2", icon: "robot", name: "Robotics Simulator", desc: "Simulate and test robotic systems in a virtual environment before physical implementation.", platform: "Windows · Linux" },
   { id: "t3", icon: "chip", name: "Circuit Designer", desc: "Design and simulate electronic circuits with an intuitive drag-and-drop interface.", platform: "Windows · macOS" },
   { id: "t4", icon: "cube", name: "3D Modeling Tool", desc: "Create and edit 3D models for printing, visualization, and prototyping.", platform: "Windows · macOS" },
-  { id: "t5", icon: "brain", name: "ML Model Trainer", desc: "Build, train and evaluate machine learning models without heavy setup.", platform: "Windows · macOS · Linux" },
-  { id: "t6", icon: "wifi", name: "IoT Dashboard", desc: "Connect devices and monitor sensor data on customizable IoT platforms.", platform: "Web · Linux" },
-  { id: "t7", icon: "board", name: "Project Manager", desc: "Plan builds, track tasks and keep your team's project work organized.", platform: "Web · Windows" },
-  { id: "t8", icon: "chart", name: "Data Visualizer", desc: "Turn raw experiment and sensor data into clear charts and reports.", platform: "Windows · macOS" },
+  { id: "t5", icon: "brain", name: "AI Development Kit", desc: "A comprehensive toolkit for developing and testing AI and machine learning models.", platform: "Windows · macOS · Linux" },
+  { id: "t6", icon: "wifi", name: "IoT Platform", desc: "Connect, monitor, and control IoT devices with our comprehensive IoT platform.", platform: "Web · Linux" },
+  { id: "t7", icon: "board", name: "Project Manager", desc: "Organize and track your projects with our intuitive project management tool.", platform: "Web · Windows" },
+  { id: "t8", icon: "chart", name: "Data Analyzer", desc: "Analyze and visualize data with powerful statistical and graphical tools.", platform: "Windows · macOS" },
 ];
 
 const STATS = [
   { value: 5000, suffix: "+", label: "E-books & publications" },
   { value: 2500, suffix: "+", label: "Video tutorials" },
-  { value: 100, suffix: "+", label: "Tools & software" },
+  { value: 100, suffix: "+", label: "Tools & Software" },
   { value: 1, suffix: "M+", label: "Monthly downloads" },
 ];
 
@@ -211,10 +211,10 @@ export default function Resources() {
       <section className="res-hero">
         <div className="res-hero__glow" aria-hidden="true" />
         <div className="res-container res-hero__inner">
-          <h1>Educational resources</h1>
+          <h1>Educational Resources</h1>
           <p>
-            Books, tutorials, code and tools in one place, to support every step of
-            your learning journey.
+            Access a comprehensive collection of learning materials, tools, and resources to support your
+            educational journey.
           </p>
           <SearchBox
             id="res-hero-search"
@@ -238,7 +238,7 @@ export default function Resources() {
       {/* --------------------------- CATEGORIES --------------------------- */}
       <section className="res-container res-categories" aria-labelledby="res-cats">
         <header className="res-head">
-          <h2 id="res-cats">Browse by resource type</h2>
+          <h2 id="res-cats">Resource Categories</h2>
           <p>Six ways to learn, whichever works best for you.</p>
         </header>
         <div className="res-cats">
@@ -272,7 +272,7 @@ export default function Resources() {
         <div className="res-container">
           <header className="res-head res-head--row">
             <div>
-              <h2 id="res-library">Digital library</h2>
+              <h2 id="res-library">Digital Library</h2>
               <p>Free PDF guides written by our instructors and partner professors.</p>
             </div>
             <div className="res-chips" role="group" aria-label="Filter by topic">
@@ -337,7 +337,7 @@ export default function Resources() {
       {/* ----------------------------- TOOLS ------------------------------ */}
       <section className="res-container res-tools" aria-labelledby="res-tools">
         <header className="res-head">
-          <h2 id="res-tools">Tools &amp; software</h2>
+          <h2 id="res-tools">Tools &amp; Software</h2>
           <p>The same software we use in our labs and workshops.</p>
         </header>
         {tools.length === 0 ? (
@@ -386,8 +386,8 @@ export default function Resources() {
       {/* ------------------------------ CTA ------------------------------- */}
       <section className="res-cta" aria-labelledby="res-cta-title">
         <div className="res-container res-cta__inner">
-          <h2 id="res-cta-title">Find the resources you need</h2>
-          <p>Search our whole collection to find exactly what you're looking for.</p>
+          <h2 id="res-cta-title">Find the Resources You Need</h2>
+          <p>Search our extensive collection of educational resources to find exactly what you're looking for.</p>
           <SearchBox
             id="res-cta-search"
             dark

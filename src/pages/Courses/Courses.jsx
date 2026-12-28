@@ -10,7 +10,7 @@ import "./Courses.css";
 const u = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-const CATEGORIES = ["All courses", "Programming", "Robotics", "AI & Machine Learning", "IoT", "Electronics", "Design"];
+const CATEGORIES = ["All Courses", "Programming", "Robotics", "AI & Machine Learning", "IoT", "Electronics", "Design"];
 const MODES = ["Any format", "Online", "In Person"];
 
 /* hue per category: used for the card accent and the image fallback */
@@ -27,74 +27,74 @@ const LEVELS = [
   {
     id: "g3-4",
     title: "Grade 3–4",
-    subtitle: "Introduction to coding",
+    subtitle: "Introduction to Coding",
     courses: [
-      { id: "tinkercad", title: "TinkerCad", cat: "Design", modes: ["Online", "In Person"], rating: 4.5, desc: "Learn 3D modeling and design, creating interactive and functional models.", image: u("photo-1518770660439-4636190af475") },
-      { id: "scratch-a", title: "Scratch Programming", cat: "Programming", modes: ["Online", "In Person"], rating: 4.6, desc: "Develop problem-solving skills, create interactive stories, games, and animations.", image: u("photo-1555066931-4365d14bab8c") },
+      { id: "tinkercad", title: "TinkerCad", cat: "Design", modes: ["Online", "In Person"], rating: 4.5, desc: "Learn 3D modeling and design, creating interactive and functional models.", image: u("photo-1581092918056-0c4c3acd3789") },
+      { id: "scratch-a", title: "Scratch Programming", cat: "Programming", modes: ["Online", "In Person"], rating: 4.9, desc: "Develop problem-solving skills, create interactive stories, games, and animations.", image: u("photo-1633356122102-3fe601e05bd2") },
     ],
   },
   {
     id: "g5-8",
     title: "Grade 5–8",
-    subtitle: "Building foundations",
+    subtitle: "Building Foundations",
     courses: [
-      { id: "scratch-b", title: "Scratch Programming", cat: "Programming", modes: ["Online", "In Person"], rating: 4.7, desc: "Enhance programming skills, create complex projects, and learn advanced concepts.", image: u("photo-1555066931-4365d14bab8c") },
-      { id: "appinventor", title: "MIT App Inventor", cat: "Programming", modes: ["Online", "In Person"], rating: 4.7, desc: "Develop mobile apps, learn programming concepts, and create interactive applications.", image: u("photo-1512941937669-90a1b58e7e9c") },
-      { id: "lego", title: "Lego Robotics", cat: "Robotics", modes: ["In Person"], rating: 4.9, desc: "Combine coding with robotics and engineering, building and programming Lego robots.", image: u("photo-1581091226825-a6a2a5aee158") },
+      { id: "scratch-b", title: "Scratch Programming", cat: "Programming", modes: ["Online", "In Person"], rating: 4.7, desc: "Enhance programming skills, create complex projects, and learn advanced concepts.", image: u("photo-1633356122544-f134324a6cee") },
+      { id: "appinventor", title: "MIT App Inventor", cat: "Programming", modes: ["Online", "In Person"], rating: 4.2, desc: "Develop mobile apps, learn programming concepts, and create interactive applications.", image: u("photo-1551650975-87deedd944c3") },
+      { id: "lego", title: "Lego Robotics", cat: "Robotics", modes: ["In Person"], rating: 4.9, desc: "Combine coding with robotics and engineering, building and programming Lego robots.", image: u("photo-1566140967404-b8b3932483f5") },
     ],
   },
   {
     id: "g7-8",
     title: "Grade 7–8",
-    subtitle: "Advanced coding",
+    subtitle: "Advanced Coding",
     courses: [
-      { id: "cpp", title: "C++ Programming", cat: "Programming", modes: ["Online", "In Person"], rating: 4.7, desc: "Learn object-oriented programming, computer science fundamentals, and problem-solving.", image: u("photo-1461749280684-dccba630e2f6") },
-      { id: "arduino", title: "Arduino", cat: "Electronics", modes: ["In Person"], rating: 4.8, desc: "Explore robotics and electronics, creating interactive projects with sensors and actuators.", image: u("photo-1553406830-ef2513450d76") },
-      { id: "web", title: "Web Development", cat: "Programming", modes: ["Online", "In Person"], rating: 4.8, desc: "Build websites, learn HTML, CSS, and JavaScript, and create interactive web pages.", image: u("photo-1498050108023-c5249f4df085") },
+      { id: "cpp", title: "C++ Programming", cat: "Programming", modes: ["Online", "In Person"], rating: 4.1, desc: "Learn object-oriented programming, computer science fundamentals, and problem-solving.", image: u("photo-1542831371-29b0f74f9713") },
+      { id: "arduino", title: "Arduino", cat: "Electronics", modes: ["In Person"], rating: 4.6, desc: "Explore robotics and electronics, creating interactive projects with sensors and actuators.", image: u("photo-1553406830-ef2513450d76") },
+      { id: "web", title: "Web Development", cat: "Programming", modes: ["Online", "In Person"], rating: 4.8, desc: "Build websites, learn HTML, CSS, and JavaScript, and create interactive web pages.", image: u("photo-1547658719-da2b51169166") },
     ],
   },
   {
     id: "g8-10",
     title: "Grade 8–10",
-    subtitle: "Specialized skills",
+    subtitle: "Specialized Skills",
     courses: [
-      { id: "python", title: "Python", cat: "AI & Machine Learning", modes: ["Online", "In Person"], rating: 4.8, desc: "Develop advanced programming skills, data analysis, machine learning, and automation.", image: u("photo-1526379095098-d400fd0bf935") },
-      { id: "iot", title: "IoT (Internet of Things)", cat: "IoT", modes: ["In Person"], rating: 4.7, desc: "Learn to connect devices, create smart systems, and develop IoT projects.", image: u("photo-1518770660439-4636190af475") },
+      { id: "python", title: "Python", cat: "AI & Machine Learning", modes: ["Online", "In Person"], rating: 4.9, desc: "Develop advanced programming skills, data analysis, machine learning, and automation.", image: u("photo-1526379879527-8559ecfcb0c8") },
+      { id: "iot", title: "IoT (Internet of Things)", cat: "IoT", modes: ["In Person"], rating: 4.2, desc: "Learn to connect devices, create smart systems, and develop IoT projects.", image: u("photo-1518770660439-4636190af475") },
     ],
   },
   {
     id: "g11-12",
     title: "Grade 11–12",
-    subtitle: "Expert-level coding",
+    subtitle: "Expert-Level Coding",
     courses: [
-      { id: "ros2", title: "ROS2 Humble", cat: "Robotics", modes: ["Online"], rating: 4.7, desc: "Master robotics and autonomous systems programming, navigation, and control.", image: u("photo-1485827404703-89b55fcc595e") },
+      { id: "ros2", title: "ROS2 Humble", cat: "Robotics", modes: ["Online"], rating: 4.7, desc: "Master robotics and autonomous systems programming, navigation, and control.", image: u("photo-1561557944-6e7860d1a7eb") },
     ],
   },
 ];
 
 const INSTRUCTORS = [
   {
-    name: "Kamran",
+    name: "Kamran", image: "/images/kamran.jpg",
     role: "CEO, TechTics Club",
     bio: "Kamran, the CEO of TechTics Club, is a highly skilled instructor proficient in multiple programming languages. His exceptional knowledge and expertise are truly impressive.",
   },
   {
-    name: "Asil",
+    name: "Asil", image: "/images/asil.jpg",
     role: "Co-Founder, TechTics Club",
-    bio: "A robotics enthusiast and expert instructor specializing in Arduino. With hands-on experience and a passion for innovation, Asil guides students and professionals in exploring the world of robotics and automation.",
+    bio: "Meet Asil, a robotics enthusiast and expert instructor specializing in Arduino. With hands-on experience and passion for innovation, Asil guides students and professionals in exploring the world of robotics and automation. His expertise empowers learners to build and create cutting-edge projects.",
   },
 ];
 
 /* Shortened from your screenshot – paste the full text if you prefer. */
 const TESTIMONIALS = [
-  { name: "Rohma", role: "Student Ambassador, Jeffer Public School", quote: "RoboFest 2026 provided the perfect platform for robotics enthusiasts to showcase their skills, exchange ideas, and compete with talented students. The competition was intense, filled with innovation, teamwork, and excitement." },
-  { name: "Mudassir Ali Syed", role: "Sir Syed University", quote: "It was an amazing experience to witness young minds showcasing their talent, creativity, and passion for robotics. Seeing children engage in such an educational and exciting competition was inspiring." },
-  { name: "Navira Nasir", role: "PAF KIET", quote: "ROBOFEST'22 showcased an incredible display of talent and innovation from all participating teams. The event united aspiring students and robotics enthusiasts, providing them with a platform to demonstrate their technical skills and creativity." },
-  { name: "Amna Mustafa", role: "Habib Girls School", quote: "A massive shoutout and huge thank you to TechTics Club for hosting me at an incredible 5-day event at Lincoln Corner. I had the privilege of teaching and guiding some brilliant young minds as they explored robotics." },
-  { name: "Saif Ayaz", role: "Discovery Centre School", quote: "The atmosphere was electric with excitement and creativity as we joined talented students from various schools to showcase our robotic skills. We gave our all, pushing our robots to their limits." },
-  { name: "Hadia Mushtaq", role: "Trainer, Robotics Boot Camp", quote: "I'm truly honored to have facilitated the 'Code Your Own Robot' workshop at British Council Karachi, organized by TechTics Club. Seeing participants engage with the material was incredibly fulfilling." },
-  { name: "Sarim Ansari", role: "Karachi Youth STEM Learning Festival", quote: "I'm beyond excited to have been a part of the Karachi Youth STEM Learning Festival, hosted by the School Education & Literacy Department of Sindh. Inspiring young minds to love robotics was a privilege." },
-  { name: "Iffat Iqbal", role: "Dawood University, RoboFest '24", quote: "On 21st and 22nd December 2024, TechTics Club organized RoboFest 2024, where numerous school, technology, and robotics enthusiasts came together. Being a volunteer there was an incredibly enjoyable experience." },
+  { name: "Rohma", role: "Student Ambassador, Jaffer Public School", quote: "Ending 2026 with such a remarkable event was truly unforgettable. RoboFest 2026 provided the perfect platform for robotics enthusiasts to showcase their skills, exchange ideas, and compete with talented students. The competition was intense, filled with innovation, teamwork, and excitement.", image: "/images/rohma.jpg" },
+  { name: "Mudassir Ali Syed", role: "Sir Syed University", quote: "The TechTics Club organized RoboFest for the first time in Karachi, and I was fortunate to participate as a volunteer. It was an amazing experience to witness young minds showcasing their talent, creativity, and passion for robotics. Seeing children engage in such an educational and exciting competition was truly inspiring.", image: "/images/mudassir.jpg" },
+  { name: "Navira Nasir", role: "PAF KIET", quote: "ROBOFEST'22 showcased an incredible display of talent and innovation from all participating teams. The event united aspiring students and robotics enthusiasts, providing them with a platform to demonstrate their technical skills and creativity. Through various challenges and tasks, participants exhibited remarkable problem-solving abilities.", image: "/images/navira.jpg" },
+  { name: "Amna Mustafa", role: "Habib Girls School", quote: "A massive shoutout and huge thank you to TechTics Club for hosting me at an incredible 5-day event at Lincoln Corner! I had the privilege of meeting and guiding some brilliant young minds as they explored robotics—it was truly a blast! The experience was filled with learning, inspiration, and unforgettable moments.", image: "/images/amna.jpg" },
+  { name: "Saif Ayaz", role: "Discovery Centre School", quote: "The atmosphere was electric with excitement and creativity as we joined talented students from various schools to showcase our robotic skills. While we finished in third place, I couldn't have been prouder of our collective effort and determination. We gave our all, pushing our robots to their limits.", image: "/images/saif.png" },
+  { name: "Hadia Mushtaq", role: "Trainer, Robotics Boot Camp", quote: "I'm truly honored to have facilitated the 'Code Your Own Robot' workshop at British Council Karachi, organized by TechTics Club. It was a rewarding experience, where I had the privilege of inspiring and guiding future innovators in the field of robotics. Seeing the participants engage with the material was incredibly fulfilling.", image: "/images/hadia.jpg" },
+  { name: "Sarim Ansari", role: "Karachi Youth STEM Learning Festival", quote: "I'm beyond excited to have been a part of the Karachi Youth STEM Learning Festival, hosted by the School Education & Literacy Department of Govt. Of Sindh! As a representative of TechTics Club, I had the privilege of guiding students and sharing insights into the fascinating world of robotics. It was truly inspiring to witness the enthusiasm and creativity of the young minds." },
+  { name: "Iffat Iqbal", role: "Ziauddin University, RoboFest '24", quote: "On 21st & 22nd December 2024, TechTics Club organized RoboFest 2024, where numerous schools participated and learned new things. In short, it felt like Science, Technology, and Robotics all came together in one exciting mix! Being a volunteer was an incredible experience full of learning. I truly enjoyed interacting with the kids and working alongside the amazing team.", image: "/images/iffat.jpg" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -267,7 +267,7 @@ function EnrollDialog({ course, onClose }) {
 /* -------------------------------------------------------------------------- */
 
 export default function Courses() {
-  const [cat, setCat] = useState("All courses");
+  const [cat, setCat] = useState("All Courses");
   const [mode, setMode] = useState("Any format");
   const [query, setQuery] = useState("");
   const [enrolling, setEnrolling] = useState(null);
@@ -280,7 +280,7 @@ export default function Courses() {
       ...l,
       courses: l.courses.filter(
         (c) =>
-          (cat === "All courses" || c.cat === cat) &&
+          (cat === "All Courses" || c.cat === cat) &&
           (mode === "Any format" || c.modes.includes(mode)) &&
           (!q || `${c.title} ${c.desc} ${c.cat}`.toLowerCase().includes(q))
       ),
@@ -290,7 +290,7 @@ export default function Courses() {
   const total = levels.reduce((n, l) => n + l.courses.length, 0);
   const allCount = LEVELS.reduce((n, l) => n + l.courses.length, 0);
   const reset = () => {
-    setCat("All courses");
+    setCat("All Courses");
     setMode("Any format");
     setQuery("");
   };
@@ -303,8 +303,8 @@ export default function Courses() {
         <div className="crs-container crs-hero__inner">
           <h1>Expand your knowledge with our courses</h1>
           <p>
-            From first lines of code to autonomous robots: {allCount} hands-on courses for
-            every grade level, taught by people who build this stuff.
+            Discover a wide range of courses designed to help you master new skills and advance your
+            career in technology and innovation.
           </p>
           <div className="crs-search">
             {I.search}
@@ -360,7 +360,7 @@ export default function Courses() {
       <div className="crs-container crs-catalog">
         <p className="crs-result" role="status">
           Showing <strong>{total}</strong> of {allCount} courses
-          {(cat !== "All courses" || mode !== "Any format" || query) && (
+          {(cat !== "All Courses" || mode !== "Any format" || query) && (
             <button type="button" onClick={reset}>Clear filters</button>
           )}
         </p>
@@ -393,7 +393,7 @@ export default function Courses() {
                     <div className="crs-card__foot">
                       <Stars value={c.rating} />
                       <button type="button" className="crs-btn crs-btn--primary" onClick={() => setEnrolling(c)}>
-                        Enroll now
+                        Enroll Now
                       </button>
                     </div>
                   </div>
@@ -408,13 +408,13 @@ export default function Courses() {
       <section className="crs-band" aria-labelledby="crs-instructors">
         <div className="crs-container">
           <header className="crs-head">
-            <h2 id="crs-instructors">Meet your instructors</h2>
+            <h2 id="crs-instructors">Meet Our Expert Instructors</h2>
             <p>Practitioners first, teachers always.</p>
           </header>
           <div className="crs-people">
             {INSTRUCTORS.map((p) => (
               <article key={p.name} className="crs-person">
-                <span className="crs-avatar crs-avatar--lg" aria-hidden="true">{initials(p.name)}</span>
+                {p.image ? <img className="crs-avatar crs-avatar--lg" src={p.image} alt="" loading="lazy" /> : <span className="crs-avatar crs-avatar--lg" aria-hidden="true">{initials(p.name)}</span>}
                 <div>
                   <h3>{p.name}</h3>
                   <p className="crs-person__role">{p.role}</p>
@@ -429,7 +429,7 @@ export default function Courses() {
       {/* --------------------------- TESTIMONIALS ------------------------- */}
       <section className="crs-container crs-section" aria-labelledby="crs-voices">
         <header className="crs-head crs-head--center">
-          <h2 id="crs-voices">What our community says</h2>
+          <h2 id="crs-voices">What Our Students Say</h2>
           <p>Students, volunteers and trainers on their TechTics experience.</p>
         </header>
         <div className="crs-voices">
@@ -438,7 +438,7 @@ export default function Courses() {
               <span className="crs-voice__mark">{I.quote}</span>
               <blockquote>{t.quote}</blockquote>
               <figcaption>
-                <span className="crs-avatar" aria-hidden="true">{initials(t.name)}</span>
+                {t.image ? <img className="crs-avatar" src={t.image} alt="" loading="lazy" /> : <span className="crs-avatar" aria-hidden="true">{initials(t.name)}</span>}
                 <span>
                   <strong>{t.name}</strong>
                   <small>{t.role}</small>
@@ -453,13 +453,13 @@ export default function Courses() {
       <section className="crs-cta">
         <div className="crs-container crs-cta__inner">
           <h2>Ready to start your learning journey?</h2>
-          <p>Join the students already building real projects with TechTics Club.</p>
+          <p>Join thousands of students who have transformed their careers with our expert-led courses.</p>
           <button
             type="button"
             className="crs-btn crs-btn--light"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
-            Browse courses {I.arrow}
+            Enroll Today {I.arrow}
           </button>
         </div>
       </section>

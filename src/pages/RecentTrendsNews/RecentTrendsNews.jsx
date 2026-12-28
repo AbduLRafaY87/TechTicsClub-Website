@@ -21,13 +21,13 @@ const CATEGORIES = [
 const FEATURED = {
   id: "f1",
   category: "AI",
-  title: "Quantum Computing Breakthrough Promises a New Era in AI Development",
+  title: "Quantum Computing Breakthrough Promises New Era in AI Development",
   excerpt:
-    "Scientists have achieved a major breakthrough in quantum computing that could revolutionize artificial intelligence, making complex calculations thousands of times faster than current systems.",
+    "Scientists have achieved a major breakthrough in quantum computing that could revolutionize artificial intelligence capabilities, making complex calculations thousands of times faster than current systems.",
   date: "March 18, 2025",
   readTime: 6,
   image:
-    "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=1400&q=80",
 };
 
 const TRENDING = [
@@ -48,7 +48,7 @@ const TRENDS = [
     date: "March 15, 2025",
     readTime: 5,
     image:
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "t2",
@@ -59,18 +59,18 @@ const TRENDS = [
     date: "March 12, 2025",
     readTime: 4,
     image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "t3",
     category: "VR/AR",
     title: "Mixed Reality Classrooms: Learning Beyond Boundaries",
     excerpt:
-      "Schools are adopting mixed reality technologies that blend virtual and physical environments, letting students explore historical sites and run virtual experiments.",
+      "Schools are adopting mixed reality technologies that blend virtual and physical environments, allowing students to explore historical sites, conduct virtual experiments, and collaborate globally.",
     date: "March 10, 2025",
     readTime: 4,
     image:
-      "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -81,13 +81,13 @@ const UPDATES = [
     kind: "Event",
     title: "TechTics Team Wins International Robotics Championship",
     excerpt:
-      "Our robotics team secured first place at the International Robotics Championship in Tokyo, competing against 45 teams from 23 countries with an innovative autonomous rescue robot.",
+      "Our robotics team has secured first place at the International Robotics Championship in Tokyo, competing against 45 teams from 23 countries with their innovative autonomous rescue robot.",
     date: "March 18, 2025",
     day: "18",
     month: "Mar",
     cta: "Read the story",
     image:
-      "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
   },
   {
     id: "u2",
@@ -95,13 +95,13 @@ const UPDATES = [
     kind: "Registration open",
     title: "AI & Robotics Summer Bootcamp: Registration Now Open",
     excerpt:
-      "Join our intensive 4-week summer bootcamp. Learn AI fundamentals, program robots, and build your own intelligent robot with guidance from industry experts.",
+      "Join our intensive 4-week summer bootcamp where participants will learn AI fundamentals, robotics programming, and build their own intelligent robot with guidance from industry experts.",
     date: "March 16, 2025",
     day: "16",
     month: "Mar",
     cta: "Register now",
     image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1000&q=80",
   },
 ];
 
@@ -115,7 +115,7 @@ const INSIGHTS = [
     date: "March 14, 2025",
     readTime: 7,
     image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1573167507387-6b4b98cb7c13?auto=format&fit=crop&w=600&q=80",
   },
   {
     id: "i2",
@@ -126,18 +126,18 @@ const INSIGHTS = [
     date: "March 13, 2025",
     readTime: 5,
     image:
-      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
   },
   {
     id: "i3",
     category: "Startups",
     title: "EdTech Startup Raises $120M to Democratize AI Education",
     excerpt:
-      "A promising startup has secured $120 million in Series B funding to expand its AI education platform, making advanced technical learning accessible to students worldwide.",
+      "A promising startup has secured $120 million in Series B funding to expand its AI education platform that makes advanced technical learning accessible to students worldwide regardless of background.",
     date: "March 11, 2025",
     readTime: 4,
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=600&q=80",
   },
 ];
 
@@ -358,7 +358,7 @@ export default function RecentTrendsNews() {
             <aside className="rtn-trending" aria-labelledby="rtn-trending-title">
               <h2 id="rtn-trending-title">
                 {Icon.trend}
-                Trending topics
+                Trending Topics
               </h2>
               <ol>
                 {TRENDING.map((t, i) => (
@@ -431,7 +431,7 @@ export default function RecentTrendsNews() {
         {trends.length > 0 && (
           <section className="rtn-section" aria-labelledby="rtn-trends">
             <SectionHead
-              title="Latest technology trends"
+              title="Latest Technology Trends"
               subtitle="The ideas shaping how we learn, build and work."
               count={trends.length}
             />
@@ -507,7 +507,7 @@ export default function RecentTrendsNews() {
         {insights.length > 0 && (
           <section className="rtn-section" aria-labelledby="rtn-insights">
             <SectionHead
-              title="Industry insights"
+              title="Industry Insights"
               subtitle="Careers, funding and big moves across the tech world."
               count={insights.length}
             />
@@ -534,10 +534,9 @@ export default function RecentTrendsNews() {
         <section className="rtn-newsletter" aria-labelledby="rtn-news-title">
           <div className="rtn-newsletter__copy">
             <span className="rtn-newsletter__icon">{Icon.mail}</span>
-            <h2 id="rtn-news-title">Stay ahead of tech trends</h2>
+            <h2 id="rtn-news-title">Stay Updated with Tech Trends</h2>
             <p>
-              One short email each week with the stories worth reading and the
-              events worth joining. No spam, unsubscribe anytime.
+              Subscribe to our newsletter and never miss the latest tech news and events.
             </p>
           </div>
           <form className="rtn-newsletter__form" onSubmit={handleSubscribe} noValidate>

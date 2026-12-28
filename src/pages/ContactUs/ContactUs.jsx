@@ -14,17 +14,17 @@ const FORM_ENDPOINT = "";
 const FORM_TO_EMAIL = "info@techticsclub.com";
 
 const SOCIALS = [
-  { name: "Facebook", href: "https://facebook.com/", path: "M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.500A.500.500 0 0 1 14 8Z" },
-  { name: "Instagram", href: "https://instagram.com/", path: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.500-1.500h.01" },
-  { name: "LinkedIn", href: "https://linkedin.com/", path: "M4 9h4v12H4V9Zm2-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm5 6h4v2c.700-1.200 2-2.200 4-2.200 3.500 0 4 2.300 4 5.200V21h-4v-6.200c0-1.400-.100-2.800-1.900-2.800S15 13.300 15 14.800V21h-4V9Z" },
-  { name: "YouTube", href: "https://youtube.com/", path: "M22 8.500a3 3 0 0 0-2-2C18 6 12 6 12 6s-6 0-8 .500a3 3 0 0 0-2 2C1.500 10 1.500 12 1.500 12s0 2 .500 3.500a3 3 0 0 0 2 2C6 18 12 18 12 18s6 0 8-.500a3 3 0 0 0 2-2c.500-1.500.500-3.500.500-3.500s0-2-.500-3.500ZM10 15V9l5 3-5 3Z" },
-  { name: "GitHub", href: "https://github.com/", path: "M12 2a10 10 0 0 0-3.200 19.500c.500.100.700-.200.700-.500v-1.800c-2.800.600-3.400-1.200-3.400-1.200-.500-1.200-1.100-1.500-1.100-1.500-.900-.600.100-.600.100-.600 1 .100 1.500 1 1.500 1 .900 1.500 2.300 1.100 2.900.800.100-.700.400-1.100.600-1.300-2.200-.300-4.600-1.100-4.600-5 0-1.100.400-2 1-2.700-.100-.300-.400-1.300.100-2.700 0 0 .800-.300 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .500 1.400.200 2.400.100 2.700.600.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .400.300.700.900.700 1.800V21c0 .300.200.600.700.500A10 10 0 0 0 12 2Z" },
+  { name: "Facebook", href: "https://www.facebook.com/share/1FwMtvXVXR/", path: "M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.500A.500.500 0 0 1 14 8Z" },
+  { name: "Instagram", href: "https://www.instagram.com/techticsclub?igsh=MTEwN2N5NTA1azFnYw==", path: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.500-1.500h.01" },
+  { name: "LinkedIn", href: "https://pk.linkedin.com/company/techticsclub", path: "M4 9h4v12H4V9Zm2-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm5 6h4v2c.700-1.200 2-2.200 4-2.200 3.500 0 4 2.300 4 5.200V21h-4v-6.200c0-1.400-.100-2.800-1.900-2.800S15 13.300 15 14.800V21h-4V9Z" },
+  { name: "YouTube", href: "https://www.youtube.com/@techticsclub8516", path: "M22 8.500a3 3 0 0 0-2-2C18 6 12 6 12 6s-6 0-8 .500a3 3 0 0 0-2 2C1.500 10 1.500 12 1.500 12s0 2 .500 3.500a3 3 0 0 0 2 2C6 18 12 18 12 18s6 0 8-.500a3 3 0 0 0 2-2c.500-1.500.500-3.500.500-3.500s0-2-.500-3.500ZM10 15V9l5 3-5 3Z" },
+  { name: "GitHub", href: "https://github.com/TechTicsClub", path: "M12 2a10 10 0 0 0-3.200 19.500c.500.100.700-.200.700-.500v-1.800c-2.800.600-3.400-1.200-3.400-1.200-.500-1.200-1.100-1.500-1.100-1.500-.900-.600.100-.600.100-.600 1 .100 1.500 1 1.500 1 .900 1.500 2.300 1.100 2.900.800.100-.700.400-1.100.600-1.300-2.200-.300-4.600-1.100-4.600-5 0-1.100.400-2 1-2.700-.100-.300-.400-1.300.100-2.700 0 0 .800-.300 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .500 1.400.200 2.400.100 2.700.600.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .400.300.700.900.700 1.800V21c0 .300.200.600.700.500A10 10 0 0 0 12 2Z" },
 ];
 
 const FAQS = [
   {
     q: "How can I join TechTics Club?",
-    a: "Reach out through the form above or email us at info@techticsclub.com. We will share the next steps and upcoming onboarding sessions with you.",
+    a: "To join TechTics Club, you can fill out the membership application form on our website or visit our office during working hours. We welcome students from all educational backgrounds who are passionate about technology and innovation. Membership is open throughout the year, with special recruitment drives at the beginning of each semester.",
   },
   {
     q: "What are the membership benefits?",
@@ -32,15 +32,15 @@ const FAQS = [
   },
   {
     q: "How can my organization partner with TechTics Club?",
-    a: "We love working with schools, companies, and communities. Send us a message with the subject \"Partnership\" and a short note about your organization, and our team will get back to you.",
+    a: "We welcome partnerships with educational institutions, tech companies, and other organizations that share our vision of promoting technology and innovation. You can partner with us as event sponsors, workshop facilitators, competition judges, or mentors for our projects. Please contact our partnerships team at partners@techticsclub.com to discuss potential collaboration opportunities.",
   },
   {
     q: "When and where are your regular meetings held?",
-    a: "We meet at the Sindh Enterprise Incubation Centre, Gulistan-e-Johar, Karachi. Contact us for the current schedule of sessions and events.",
+    a: "Our general body meetings are held every Friday from 4:00 PM to 6:00 PM at the ICCBS Technology Incubator. Special interest groups and project teams may have additional meeting schedules throughout the week. Meeting announcements are sent via email and posted on our social media channels.",
   },
   {
     q: "Do I need prior technical knowledge to join?",
-    a: "Not at all. TechTics Club is open to beginners and experienced builders alike, and our mentors help you learn at your own pace.",
+    a: "No, you don't need prior technical knowledge to join TechTics Club. We welcome members with all levels of experience, from beginners to advanced. Our club provides learning opportunities and mentorship to help you develop your skills. The most important requirements are enthusiasm, willingness to learn, and a passion for technology.",
   },
 ];
 
@@ -68,7 +68,7 @@ const INFO_CARDS = [
     ),
     body: (
       <ul>
-        <li><span>General</span><a href="mailto:info@techticsclub.com">info@techticsclub.com</a></li>
+        <li><span>General Inquiries</span><a href="mailto:info@techticsclub.com">info@techticsclub.com</a></li>
         <li><span>RoboFest</span><a href="mailto:robofest@techticsclub.com">robofest@techticsclub.com</a></li>
         <li><span>Careers</span><a href="mailto:hr@techticsclub.com">hr@techticsclub.com</a></li>
       </ul>
@@ -86,7 +86,7 @@ const INFO_CARDS = [
       <ul>
         <li><span>Main office</span><a href="tel:+923258988646">+92 325 8988646</a></li>
         <li><span>Support</span><a href="tel:+923258988647">+92 325 8988647</a></li>
-        <li><span>Hours</span><em>Mon to Fri, 9am to 5pm</em></li>
+        <li><span>Working Hours</span><em>Monday-Friday, 9am-5pm</em></li>
       </ul>
     ),
   },
@@ -163,8 +163,12 @@ function ContactForm() {
             <path d="m5 12.500 4.500 4.500L19 7.500" />
           </svg>
         </div>
-        <h3>Message ready to go</h3>
-        <p>Thanks for reaching out. We will get back to you as soon as we can.</p>
+        <h3>{FORM_ENDPOINT ? "Message sent" : "Message ready to go"}</h3>
+        <p>
+          {FORM_ENDPOINT
+            ? "Your message has been sent successfully! We'll get back to you soon."
+            : "Thanks for reaching out. We will get back to you as soon as we can."}
+        </p>
         <button type="button" className="ct-btn ct-btn--outline" onClick={() => setStatus("idle")}>
           Send another message
         </button>
@@ -291,7 +295,7 @@ export default function ContactUs() {
             Get in <span className="ct-grad">touch</span>
           </h1>
           <p>
-            Have questions or want to join TechTics Club? We would love to hear from you. Reach out
+            Have questions or want to join TechTics Club? We'd love to hear from you. Reach out to us
             through any of the channels below.
           </p>
         </div>

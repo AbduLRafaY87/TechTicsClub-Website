@@ -8,11 +8,11 @@ import "./Partners.css";
 
 const BENEFITS = [
   { icon: "users", title: "Access to talent", desc: "Connect with a diverse pool of talented students and graduates skilled in various technological domains." },
-  { icon: "network", title: "Networking opportunities", desc: "Meet other industry leaders, academic institutions and technology enthusiasts." },
+  { icon: "network", title: "Networking opportunities", desc: "Connect with other industry leaders, academic institutions, and technology enthusiasts." },
   { icon: "bulb", title: "Innovation collaboration", desc: "Collaborate on innovative projects and research initiatives that address real-world challenges." },
   { icon: "mega", title: "Brand visibility", desc: "Enhance your brand's visibility among tech-savvy students, educators and industry professionals." },
   { icon: "book", title: "Educational resources", desc: "Gain access to educational content, workshops and training programs for your organization." },
-  { icon: "rocket", title: "Strategic growth", desc: "Accelerate your organization's growth through strategic collaboration and knowledge sharing." },
+  { icon: "rocket", title: "Strategic growth", desc: "Accelerate your organization's growth through strategic collaborations and knowledge sharing." },
 ];
 
 const STATS = [
@@ -37,10 +37,10 @@ const PARTNERS = [
 const SPONSORS = Array.from({ length: 8 }, (_, i) => ({ id: `s${i + 1}`, name: `Sponsor ${i + 1}` }));
 
 const TESTIMONIALS = [
-  { name: "David Kim", role: "CTO, TechCorp", quote: "Our partnership with EduVision has been incredibly valuable. We've been able to collaborate on cutting-edge research projects and connect with talented students who have brought fresh perspectives to our organization." },
-  { name: "Dr. Sarah Chen", role: "Dean, Tech University", quote: "EduVision has been an exceptional partner in our educational initiatives. The collaboration has helped us enhance our curriculum and provide our students with valuable industry connections and practical experience." },
-  { name: "Michael Johnson", role: "Marketing Director, IoTSmart", quote: "Our sponsorship of EduVision has provided excellent visibility for our brand among the tech community. The events and programs they organize have consistently delivered high value and meaningful engagement." },
-  { name: "Emily Rodriguez", role: "Lead Engineer, RoboInnovate", quote: "The collaborative projects we've undertaken with EduVision have yielded innovative solutions that have significantly impacted our product development. The fresh ideas and enthusiasm of the students have been invaluable." },
+  { name: "David Kim", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80", role: "CTO, TechCorp", quote: "Our partnership with EduVision has been incredibly valuable. We've been able to collaborate on cutting-edge research projects and connect with talented students who have brought fresh perspectives to our organization." },
+  { name: "Dr. Sarah Chen", photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&h=100&q=80", role: "Dean, Tech University", quote: "EduVision has been an exceptional partner in our educational initiatives. The collaboration has helped us enhance our curriculum and provide our students with valuable industry connections and practical experiences." },
+  { name: "Michael Johnson", photo: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=100&h=100&q=80", role: "Marketing Director, IoTSmart", quote: "Our sponsorship of EduVision has provided excellent visibility for our brand among the tech community. The events and programs they organize have consistently delivered high value and meaningful engagement." },
+  { name: "Emily Rodriguez", photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&h=100&q=80", role: "Lead Engineer, RoboInnovate", quote: "The collaborative projects we've undertaken with EduVision have yielded innovative solutions that have significantly impacted our product development. The fresh ideas and enthusiasm of the students have been invaluable." },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -140,7 +140,7 @@ function CountUp({ value, suffix }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  "Become a partner" dialog                                                 */
+/*  "Become a Partner" dialog                                                 */
 /* -------------------------------------------------------------------------- */
 
 function PartnerDialog({ open, onClose }) {
@@ -202,7 +202,7 @@ function PartnerDialog({ open, onClose }) {
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
-            <h2 id="prt-dlg-title">Become a partner</h2>
+            <h2 id="prt-dlg-title">Become a Partner</h2>
             <p className="prt-dialog__sub">Tell us a little about your organization and how you'd like to collaborate.</p>
 
             <label htmlFor="prt-org">Organization</label>
@@ -283,11 +283,11 @@ export default function Partners() {
         <div className="prt-container prt-hero__inner">
           <h1>Our partners</h1>
           <p>
-            We work with industry leaders, universities and organizations to drive
-            innovation and open doors for our community.
+            Collaborating with industry leaders, academic institutions, and organizations to drive
+            innovation and create opportunities for our community.
           </p>
           <button type="button" className="prt-btn prt-btn--primary prt-btn--lg" onClick={openDialog}>
-            Become a partner <Icon name="arrow" size={18} />
+            Become a Partner <Icon name="arrow" size={18} />
           </button>
         </div>
       </section>
@@ -307,7 +307,7 @@ export default function Partners() {
       {/* ---------------------------- BENEFITS ---------------------------- */}
       <section className="prt-container prt-section" aria-labelledby="prt-benefits">
         <header className="prt-head">
-          <h2 id="prt-benefits">Why partner with us</h2>
+          <h2 id="prt-benefits">Partnership Benefits</h2>
           <p>Six ways a partnership with TechTics Club pays off.</p>
         </header>
         <div className="prt-benefits">
@@ -421,7 +421,7 @@ export default function Partners() {
       <section className="prt-voices-wrap" aria-labelledby="prt-voices">
         <div className="prt-container">
           <header className="prt-head prt-head--center">
-            <h2 id="prt-voices">What our partners say</h2>
+            <h2 id="prt-voices">Partner Testimonials</h2>
           </header>
           <div className="prt-voices">
             {TESTIMONIALS.map((t) => (
@@ -429,7 +429,7 @@ export default function Partners() {
                 <span className="prt-voice__mark"><Icon name="quote" size={30} fill="currentColor" /></span>
                 <blockquote>{t.quote}</blockquote>
                 <figcaption>
-                  <span className="prt-avatar" aria-hidden="true">{initials(t.name)}</span>
+                  <img className="prt-avatar" src={t.photo} alt="" loading="lazy" />
                   <span>
                     <strong>{t.name}</strong>
                     <small>{t.role}</small>
@@ -444,10 +444,10 @@ export default function Partners() {
       {/* ------------------------------- CTA ------------------------------ */}
       <section className="prt-cta">
         <div className="prt-container prt-cta__inner">
-          <h2>Become our partner</h2>
+          <h2>Become Our Partner</h2>
           <p>
             Join our growing network of partners and collaborators to drive innovation,
-            create opportunities and make a positive impact on the tech community.
+            create opportunities, and make a positive impact in the tech community.
           </p>
           <button type="button" className="prt-btn prt-btn--light prt-btn--lg" onClick={openDialog}>
             Partner with us <Icon name="arrow" size={18} />

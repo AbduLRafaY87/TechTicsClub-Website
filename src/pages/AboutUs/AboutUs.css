@@ -260,64 +260,12 @@
 }
 
 .about-team-card__avatar {
-  position: relative;
-  display: grid;
   width: 138px;
   aspect-ratio: 1;
-  overflow: hidden;
-  place-items: center;
   border: 2px solid #fff;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 68% 30%, rgb(255 255 255 / 55%) 0 2%, transparent 2.5%),
-    radial-gradient(circle at 30% 73%, rgb(255 255 255 / 15%) 0 1px, transparent 2px),
-    linear-gradient(145deg, #155ac4 0%, #142545 52%, #16b6ca 100%);
+  object-fit: cover;
   box-shadow: 0 0 0 1px rgb(22 114 249 / 72%), 0 12px 24px rgb(16 29 60 / 14%);
-}
-
-.about-team-card__avatar::before,
-.about-team-card__avatar::after {
-  position: absolute;
-  width: 160%;
-  height: 1px;
-  background: rgb(255 255 255 / 20%);
-  content: '';
-  transform: rotate(-42deg);
-}
-
-.about-team-card__avatar::before {
-  top: 34%;
-}
-
-.about-team-card__avatar::after {
-  top: 68%;
-}
-
-.about-team-card__avatar span {
-  position: relative;
-  z-index: 1;
-  color: #fff;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.about-team-card__avatar i {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 18px;
-  height: 18px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: #16c4d4;
-}
-
-.about-team-card__avatar--2 {
-  background:
-    radial-gradient(circle at 68% 30%, rgb(255 255 255 / 55%) 0 2%, transparent 2.5%),
-    radial-gradient(circle at 30% 73%, rgb(255 255 255 / 15%) 0 1px, transparent 2px),
-    linear-gradient(145deg, #7136ae 0%, #142545 55%, #1685d0 100%);
 }
 
 .about-team-card h3 {
@@ -413,6 +361,61 @@
   color: #596273;
   font-size: 12px;
   line-height: 1.8;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.about-stats strong {
+  display: block;
+  color: var(--about-blue);
+  font-size: 2rem;
+}
+
+.about-stats span {
+  color: var(--about-muted);
+  font-size: 13px;
+}
+
+.about-categories {
+  margin: 22px 0 0;
+  padding-left: 20px;
+  color: #424b5a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-categories__note {
+  color: #424b5a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-event-photo {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.about-partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 32px;
+  margin-top: 30px;
+}
+
+.about-partners img {
+  max-width: 180px;
+  max-height: 110px;
+  object-fit: contain;
 }
 
 @media (max-width: 760px) {

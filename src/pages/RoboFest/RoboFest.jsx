@@ -5,7 +5,8 @@ import "./RoboFest.css";
 /*  EDIT HERE: all page content lives in these constants               */
 /* ------------------------------------------------------------------ */
 
-const REGISTER_URL = "https://techticsclub.com"; // <- your registration / website link
+const REGISTER_URL = "https://robofest.pk/competition_2026.php";
+const WEBSITE_URL = "https://robofest.pk/";
 
 const STATS = [
   { value: 4, suffix: "", label: "Categories" },
@@ -18,84 +19,91 @@ const CATEGORIES = [
   {
     key: "robotics",
     title: "Robotics",
-    text: "Robots compete on tracks, controlled by students to demonstrate precision, strategy, and success.",
-    icon: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="9" y="17" width="30" height="21" rx="6" />
-        <path d="M24 17v-6" />
-        <circle cx="24" cy="9" r="2.4" />
-        <circle cx="18" cy="27" r="2.6" />
-        <circle cx="30" cy="27" r="2.6" />
-        <path d="M18 33h12M5 25v6M43 25v6" />
-      </svg>
-    ),
+    text: "Where robots compete on tracks, controlled by students to demonstrate precision, strategy, and success.",
+    icon: <img src="/images/robofest_page/robo_icon.png" alt="" width="48" height="48" />,
   },
   {
     key: "programming",
     title: "Programming",
     text: "A space where young minds showcase their coding power through logic, creativity, and problem-solving challenges.",
-    icon: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 14 7 24l10 10M31 14l10 10-10 10M27 10l-6 28" />
-      </svg>
-    ),
+    icon: <img src="/images/robofest_page/prog_icon.png" alt="" width="48" height="48" />,
   },
   {
     key: "steam",
     title: "STEAM",
     text: "For students who believe in creating change with innovations across science, technology, engineering, arts, and mathematics.",
-    icon: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 2.7 4.4h22.6A3 3 0 0 0 38 38L27 18V6" />
-        <path d="M14.5 31h19" />
-        <circle cx="21" cy="36" r="1.2" />
-        <circle cx="28" cy="35" r="1.2" />
-      </svg>
-    ),
+    icon: <img src="/images/robofest_page/steam_icon.png" alt="" width="48" height="48" />,
   },
   {
     key: "egaming",
     title: "E-Gaming",
     text: "A platform for competitive gamers to showcase skills, teamwork, strategy, and performance.",
-    icon: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 15h20a9 9 0 0 1 8.7 6.7l2 8A5.4 5.4 0 0 1 39 36.5c-2 0-3.300-1-4.500-2.500L32 31H16l-2.500 3C12.300 35.500 11 36.500 9 36.500a5.400 5.400 0 0 1-5.700-6.800l2-8A9 9 0 0 1 14 15Z" />
-        <path d="M15 21v6M12 24h6" />
-        <circle cx="31" cy="22.500" r="1.200" />
-        <circle cx="35" cy="26" r="1.200" />
-      </svg>
-    ),
+    icon: <img src="/images/robofest_page/game_icon.png" alt="" width="48" height="48" />,
   },
 ];
 
 const TIMELINE = [
   { title: "Registration Opens", date: "Date TBA", text: "Team registration begins for all categories." },
   { title: "Registration Closes", date: "Date TBA", text: "Last date to register your team." },
-  { title: "Pre-Event Briefing / Workshop", date: "Date TBA", text: "A guidance session to help participants prepare and understand the rules." },
+  { title: "Pre-Event Briefing / Workshop", date: "Date TBA", text: "Guidance session to help participants prepare and understand rules." },
   { title: "Main Event Day", date: "Date TBA", text: "Competitions, showcases, and celebrations take place." },
   { title: "Awards & Closing", date: "Date TBA", text: "Winners are announced and awards are presented." },
 ];
 
-/*  Logos load from /public/robofest/<folder>/<slug>.png
-    If a file is missing, the name shows as a clean text badge instead. */
-const SPONSORS = ["Indigo", "Plato's Planet", "Airo", "SSFH", "UHU", "Climate Action Center", "Tapmad"];
-const COLLABORATORS = ["Arcanum", "Codebots", "Zencode", "Align Technical"];
+/*  Logo files live in /public/images/robofest_page/<folder>/ */
+const SPONSORS = [
+  "Indigo Logo.png",
+  "platos.png",
+  "robot_academy.png",
+  "airo.png",
+  "ssfh.png",
+  "uhu.png",
+  "cac.png",
+  "Jama.png",
+  "tapmad.png",
+];
+const COLLABORATORS = [
+  "DHA.png",
+  "arcade.png",
+  "brainswarm.png",
+  "CodnBots logo.png",
+  "zencode.jpg",
+  "Align.png",
+];
 const SCHOOLS = [
-  "Nixor College",
-  "STEP Schools",
-  "The Intellect School",
-  "School System",
-  "Fair Academy",
-  "HSAR Foundation",
-  "Discovery Centre",
-  "Blossomhome",
+  "TIS.png",
+  "generations-removebg-preview.png",
+  "aga khan.png",
+  "bcp.png",
+  "CBS Alyabad.jpg",
+  "dawood.png",
+  "DHACSS PH 7.png",
+  "direction-school-cambridge-final-logo-removebg-preview.png",
+  "endavour.png",
+  "Fajr-Logo-removebg-preview.png",
+  "habib girls.jpg",
+  "HFS.png",
+  "haque.jfif",
+  "intellect.png",
+  "iu.png",
+  "UCS.jpg",
+  "kps.png",
+  "nixor-removebg-preview.png",
+  "njv.png",
+  "shahwilayat.png",
+  "tafs.png",
+  "The learning space.jpg",
+  "step.png",
+  "ISsar.jpeg",
+  "jaffer.jpg",
+  "mambaby care.jpg",
+  "korangi academy.png",
+  "discovery.jpg",
 ];
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
-
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 function useReveal() {
   const ref = useRef(null);
@@ -165,20 +173,11 @@ function Counter({ to, suffix = "" }) {
   );
 }
 
-function LogoTile({ name, folder }) {
-  const [failed, setFailed] = useState(false);
+function LogoTile({ file, folder }) {
+  const name = file.replace(/(-removebg-preview)?\.\w+$/, "").replace(/[-_]/g, " ");
   return (
     <div className="rf-logo" title={name}>
-      {failed ? (
-        <span className="rf-logo__text">{name}</span>
-      ) : (
-        <img
-          src={`/robofest/${folder}/${slug(name)}.png`}
-          alt={name}
-          loading="lazy"
-          onError={() => setFailed(true)}
-        />
-      )}
+      <img src={encodeURI(`/images/robofest_page/${folder}/${file}`)} alt={name} loading="lazy" />
     </div>
   );
 }
@@ -198,9 +197,6 @@ function SectionHead({ eyebrow, title, subtitle, center }) {
 /* ------------------------------------------------------------------ */
 
 export default function Robofest() {
-  const [logoFailed, setLogoFailed] = useState(false);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
-
   return (
     <main className="rf-page">
       {/* HERO */}
@@ -225,23 +221,14 @@ export default function Robofest() {
                 Register your team
               </a>
               <a className="rf-btn rf-btn--ghost" href="#rf-categories">
-                Explore categories
+                Explore Now
+
               </a>
             </div>
           </div>
 
           <div className="rf-hero__brand">
-            {logoFailed ? (
-              <div className="rf-wordmark">
-                <span>ROBO</span>FEST
-              </div>
-            ) : (
-              <img
-                src="/robofest/robofest-logo.png"
-                alt="RoboFest"
-                onError={() => setLogoFailed(true)}
-              />
-            )}
+            <img src="/images/robofest_page/robofest_empty.png" alt="RoboFest Logo" />
           </div>
         </div>
 
@@ -263,7 +250,7 @@ export default function Robofest() {
       <section className="rf-section" id="rf-about">
         <div className="rf-container rf-about">
           <Reveal className="rf-about__text">
-            <span className="rf-eyebrow">About</span>
+            <span className="rf-eyebrow">A signature competition &amp; learning experience by TechTics Club</span>
             <h2 className="rf-title">About RoboFest</h2>
             <p>
               RoboFest is TechTics&rsquo; signature event: a competition and learning experience
@@ -272,7 +259,7 @@ export default function Robofest() {
             </p>
             <p>
               Participants compete across multiple categories designed to build confidence,
-              technical skills, and future-ready thinking. It is a platform where young minds
+              technical skills, and future-ready thinking. RoboFest is a platform where young minds
               learn, create, and celebrate their achievements.
             </p>
             <ul className="rf-checks">
@@ -283,16 +270,7 @@ export default function Robofest() {
           </Reveal>
 
           <Reveal className="rf-about__media" delay={120}>
-            {heroImgFailed ? (
-              <div className="rf-about__placeholder">RoboFest</div>
-            ) : (
-              <img
-                src="/robofest/about.jpg"
-                alt="Students collaborating at RoboFest"
-                loading="lazy"
-                onError={() => setHeroImgFailed(true)}
-              />
-            )}
+            <img src="/images/robofest_page/robofest.JPG" alt="RoboFest Event" loading="lazy" />
             <span className="rf-about__badge">Learn · Create · Compete</span>
           </Reveal>
         </div>
@@ -344,7 +322,7 @@ export default function Robofest() {
           <SectionHead center eyebrow="Backed by" title="Sponsors" />
           <Reveal className="rf-logos">
             {SPONSORS.map((n) => (
-              <LogoTile key={n} name={n} folder="sponsors" />
+              <LogoTile key={n} file={n} folder="sponsor_logo" />
             ))}
           </Reveal>
 
@@ -353,7 +331,7 @@ export default function Robofest() {
           <SectionHead center eyebrow="Together with" title="Collaborators" />
           <Reveal className="rf-logos">
             {COLLABORATORS.map((n) => (
-              <LogoTile key={n} name={n} folder="collaborators" />
+              <LogoTile key={n} file={n} folder="sponsor_logo" />
             ))}
           </Reveal>
         </div>
@@ -370,7 +348,7 @@ export default function Robofest() {
           />
           <Reveal className="rf-logos rf-logos--schools">
             {SCHOOLS.map((n) => (
-              <LogoTile key={n} name={n} folder="schools" />
+              <LogoTile key={n} file={n} folder="school_logo" />
             ))}
           </Reveal>
         </div>
@@ -383,10 +361,10 @@ export default function Robofest() {
             <div className="rf-cta__glow" />
             <h2>Ready to participate in RoboFest?</h2>
             <p>
-              Join a community where creativity meets competition. Register your team, take the
-              stage to learn, compete, and showcase your best.
+              Join RoboFest and become part of a community where creativity meets competition. Register
+              your team and take the stage to learn, compete, and showcase your best.
             </p>
-            <a className="rf-btn rf-btn--light" href={REGISTER_URL} target="_blank" rel="noreferrer">
+            <a className="rf-btn rf-btn--light" href={WEBSITE_URL} target="_blank" rel="noreferrer">
               Visit our website
             </a>
           </Reveal>
