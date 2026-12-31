@@ -671,8 +671,8 @@ function ResearchAndDevelopment() {
               </div>
             </div>
             <a href="mailto:techticsclub@gmail.com">techticsclub@gmail.com</a>
-            <a href="mailto:research@techticsclub.com">
-              research@techticsclub.com
+            <a href="mailto:rnd@techticsclub.com">
+              rnd@techticsclub.com
             </a>
           </div>
         </section>
