@@ -11,6 +11,7 @@ const PROJECTS = [
     team: [p.teamName, p.members.join(", ")].filter(Boolean).join(": "),
     tags: p.tech,
     image: p.prototypeImage,
+    imagePosition: p.imagePosition,
     driveUrl: p.driveUrl,
   })),
   ...featuredProjects.map((p) => ({
@@ -118,7 +119,7 @@ export default function StudentWiki() {
           {PROJECTS.map((p) => (
             <article className="wik-project" key={p.key}>
               {p.image ? (
-                <img src={p.image} alt={p.title} loading="lazy" />
+                <img src={p.image} alt={p.title} loading="lazy" style={{ objectPosition: p.imagePosition }} />
               ) : (
                 <div className="wik-project__ph">Image coming soon</div>
               )}
